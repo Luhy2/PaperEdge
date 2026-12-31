@@ -9,7 +9,7 @@ function syncControls(){
  for(const b of mat.querySelectorAll('button,select'))b.disabled=locked;
  $('fullButton').disabled=locked;$('attach').disabled=locked;
  $('fullButton').classList.toggle('linked',!!linked);
- $('fullButton').textContent=linked?'全文 ✓':'全文';
+ $('fullButton').textContent=linked?'全文 ✓':'材料';
  const chips=$('chips');chips.replaceChildren();
  if(linked){
   const b=el(chips,'button','',linked.doc.used.length+' 个文件 · '+linked.doc.length.toLocaleString()+' 字符');
@@ -25,7 +25,10 @@ function showMaterials(show){
  hideMath();mat.hidden=!show;
  feed.inert=show;$('bottom').inert=show;
  for(const id of ['gear','pastBtn'])$(id).disabled=show;
- if(show){draft=linked;paintMaterials();$('materialScroll').scrollTop=0}
+ if(show){
+  draft=linked;paintMaterials();$('materialScroll').scrollTop=0;
+  if(linked)$('assembly').scrollIntoView({block:'nearest'})
+ }
  else{draft=null;syncControls();input.focus({preventScroll:true});scope();readScope()}
 }
 function paintMaterials(){
@@ -45,7 +48,7 @@ function paintMaterials(){
   };
   el(bar,'button','','重新读取').onclick=()=>loading(async()=>{draft=await assemble(draft.source,info.main)});
   el(bar,'button','','移除').onclick=()=>{draft=linked=null;paintMaterials()}
- }else el(out,'small','','未关联。优先选 Overleaf 导出的源码 ZIP 或同步目录。');
+ }
  const fs=$('files');fs.replaceChildren();
  for(const item of extras){
    const card=el(fs,'div','file');
@@ -57,12 +60,15 @@ function paintMaterials(){
 async function loading(fn){
  if(busy||reading||demo)return;
  if(mat.hidden)showMaterials(true);
+ const previous=draft;
  reading=true;syncControls();$('materialError').textContent='本机读取中…';
  let err='';
  try{await fn()}catch(e){err=e.message||'无法读取文件。'}
  finally{
   reading=false;paintMaterials();
   if(err){$('materialError').textContent=err;$('materialScroll').scrollTop=$('materialScroll').scrollHeight}
+  else if(draft!==previous)$('assembly').scrollIntoView({block:'nearest'});
+  else if(extras.length)$('files').scrollIntoView({block:'nearest'})
  }
 }
 async function folderFiles(source){
@@ -162,7 +168,6 @@ async function addFiles(){
    }
    if(errors.length)throw Error(errors.join(' / '))
  });
- if(extras.length)$('materialScroll').scrollTop=$('materialScroll').scrollHeight
 }
 function resetMaterials(){
  selected=baseline=changed='';texFile=null;extras=[];linked=draft=null;pendingImage=null;cachedPDF=null;figRequest=null;preview=null;notice='';
@@ -175,7 +180,7 @@ async function checkDocument(){
  catch(e){throw Error('全文读取失败，请重新关联或移除。'+e.message)}
  const prev=linked.doc;
  if(latest.doc.text!==prev.text||JSON.stringify(latest.doc.used)!==JSON.stringify(prev.used)||JSON.stringify(latest.doc.warnings)!==JSON.stringify(prev.warnings)){
-  linked=latest;throw Error('正文已更新。请点「全文」查看新版本，确认后再次发送。')
+  linked=latest;throw Error('正文已更新。请点「全文 ✓」查看新版本，确认后再次发送。')
  }
  return {text:prev.text,partial:!!prev.warnings.length}
 }

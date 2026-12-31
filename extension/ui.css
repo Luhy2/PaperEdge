@@ -18,7 +18,6 @@ small,#route,#scope{color:#6e8079;font-size:11.5px}
 #box.mini>*{display:none}
 #box.mini #bubble{display:flex;pointer-events:auto}
 #feed{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 15px 4px;scrollbar-width:thin;scrollbar-color:#c5d8cf transparent}
-#feed:empty::before{display:block;content:"选中一句话，或直接问 Fig. 3";text-align:center;font-size:13px;color:#73877f;margin-top:85px}
 .user{background:#e8f4ee;margin:14px 0 10px auto;padding:7px 11px;border-radius:12px 12px 3px 12px;width:fit-content;max-width:95%;overflow-wrap:anywhere;white-space:pre-wrap}
 .badge{color:#16624d;background:#e2efe9;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;font-weight:600}
 .agy .badge{color:#54469d;background:#eceaff}

@@ -2,33 +2,30 @@
 
 <h1 align="center">PaperEdge · 纸边</h1>
 
-A floating LaTeX review panel for Overleaf project pages. Ask one CLI agent or compare two independent reviews, then copy only the edits you want.
+**A lightweight writing companion for Overleaf.** Polish a paragraph, question a claim, or fix the layout of an equation or figure, right beside your draft.
 
-[中文使用说明](docs/zh.md) · [Privacy and permissions](PRIVACY.md) · [License](LICENSE)
+**Ask one agent, or let two compare notes.** Select Codex or Antigravity for a single answer. Select both for two independent answers, followed by one round of feedback on each other's reasoning.
+
+[中文使用说明](docs/zh.md) · [Download offline demo](https://github.com/Luhy2/PaperEdge/releases/download/v0.6.1/PaperEdge-demo.html) · [Install](#install-the-preview) · [Privacy](PRIVACY.md) · [License](LICENSE)
 
 ![PaperEdge showing the peak of a Gaussian density as a typeset hover preview and a copyable English caption](docs/preview.png)
 
 *Actual extension and Codex reply in an isolated Chrome for Testing profile, beside a typeset sample PDF. The test page stands in for the editor. No private manuscript is shown.*
 
-**Try it offline.** Download and open `index.html`. It uses an illustrative manuscript and scripted responses. No sign-in, model call or installation is needed for the demo.
+## Try one paragraph
 
-## New in 0.6
+Select text in Overleaf, right-click **用纸边讨论所选文字**, then ask a question in the floating panel. If the editor takes over the menu, paste your text. Copy the LaTeX snippets you like back into the editor. PaperEdge leaves your draft untouched.
 
-**全文** links a main TeX file, multi-file folder or exported project ZIP. Preview the resolved chapters before sending. **＋** attaches supporting documents and images for one question. A separate optional Git utility keeps one-way, versioned source backups. [Setup, limits and data flow](docs/projects.md) · [中文使用说明](docs/zh.md)
+| While writing | Ask |
+| --- | --- |
+| Tighten the prose | “Make these two sentences one. Keep the numbers and citation keys.” |
+| Check the argument | “Does agreement between two models justify *therefore* in this sentence about experimental accuracy?” |
+| Fit an equation | “Break this equation across two lines with a single number. Keep its label.” |
+| Adjust a figure | “Make this figure 85% of the column width. Leave the caption and label alone.” |
 
-## Discussions and math
+**Try it offline.** Open the downloaded demo or the repository’s [index.html](index.html) in your browser. The sample shows both agents discussing *therefore*. Uncheck one and ask about `Fig. 3`. The replies are scripted. No installation, sign-in or model calls are needed.
 
-- **Preview math in replies.** Hover over a highlighted expression or tab to it. Press Escape to close. Inline and display math use local KaTeX and browser MathML. Copy buttons preserve the original TeX. Custom macros and unsupported commands may show only the source.
-- **Continue a discussion.** The clock opens history for this project. Start a new thread, reopen an earlier one, delete a thread, clear the project or switch off local saving. Up to 50 questions and their responses are saved per project in this browser by default. See [what is stored](PRIVACY.md) before discussing private material.
-- **Updating an unpacked installation.** Keep the same extension directory and ID. Reload PaperEdge in the extensions manager, then refresh the project tab. Earlier versions did not store discussions, so history begins on upgrade.
-
-## What it does
-
-- Select text and choose **用纸边讨论所选文字** in the browser context menu. Review the excerpt, type a question and send it. If the editor replaces the browser menu, paste text directly.
-- Choose **one** agent for a single reply. Choose **two** for independent replies followed by one exchange. A complete two-agent discussion uses four model calls. A missing first reply skips the exchange.
-- Choose a compiled PDF with **全文 → 按图号查 PDF** and ask about `Fig. 3`. Preview the crop before sending. You can also paste an image. A local TeX file can supply matching figure environments or context for a selection.
-- Copy individual LaTeX snippets for figures, captions, equations, references and prose. You decide what to paste. PaperEdge has no write-back command.
-- Drag the header or the collapsed bubble. Use the sliders button to set model, reasoning effort, language, answer length and timeout. The interface is in Chinese. Answers can be in English.
+A single question to one agent makes one call. A complete two-agent discussion makes four. If either first answer is missing, the exchange is skipped. In a paired discussion, both services receive your question and selected material. Each sees the other’s first reply during the exchange. Check [what is sent and saved](PRIVACY.md) before sharing private work.
 
 ## Install the preview
 
@@ -38,17 +35,27 @@ A floating LaTeX review panel for Overleaf project pages. Ask one CLI agent or c
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python install.py install
 .venv/bin/python install.py check
 ```
 
-If the installer cannot find a client, pass an absolute path with `--codex /path/to/codex` or `--agy /path/to/agy`. The Python packages are needed only for PDF text and figure extraction. Plain text and pasted images work without them. No administrator privileges are required.
+If the installer cannot find a client, pass an absolute path with `--codex /path/to/codex` or `--agy /path/to/agy`. No administrator privileges are required.
 
 4. Open `chrome://extensions` or `edge://extensions`. Enable developer mode, choose **Load unpacked**, and select the **extension** directory. The extension ID should match the one printed by the installer.
 5. Reload your regular Overleaf project tab. Click **讨论** at the bottom right. Test with a short non-sensitive sample first.
 
+**Optional PDF support.** For PDF text extraction and figure crops, run `.venv/bin/python -m pip install -r requirements.txt`. Prose, pasted images and math previews work without those packages.
+
 If a model is missing, check your CLI installation and sign-in, then refresh the model list in settings. A model appearing in a catalog does not guarantee access. Re-run the installer after changing CLI paths. Before moving or deleting the project, run `.venv/bin/python install.py uninstall` and remove the extension in the browser. You can then remove the local project directory.
+
+## In the floating panel
+
+- **Math and LaTeX.** Hover over a highlighted expression or focus it with Tab. Escape closes the local preview. Copying keeps the original TeX. Custom macros may show only the source.
+- **Figures.** Use **材料 → 按图号查 PDF** to choose a compiled PDF and ask about `Fig. 3`. Check the crop first, or paste a screenshot.
+- **Settings and history.** Drag the header or the collapsed button to move the panel. Use the sliders to set model, reasoning effort, language, length and timeout. The interface is in Chinese. Replies can be in English. The clock opens local history, which keeps up to 50 completed questions per project by default. You can turn off saving and delete conversations separately.
+- **Optional context.** Attach files with **＋** for one question. Under **材料**, add a local TeX file for nearby context or link a manuscript from TeX, a folder or a project ZIP. **全文 ✓** indicates that each question includes the linked manuscript. An optional standalone Git utility saves one-way snapshots. [Details and limits](docs/projects.md)
+
+**Updating an unpacked installation.** Keep the same extension directory and ID. Reload PaperEdge in the browser's extension manager, then refresh the project tab.
 
 ## Scope and limits
 

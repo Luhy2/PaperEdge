@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>纸边 · 跟随论文的讨论浮窗</title>
+<title>纸边 · 在论文旁单独提问或交叉讨论</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edeFEB;color:#25312f;font:14px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
@@ -20,7 +20,7 @@ img{width:min(96%,540px);display:block;margin:auto}
 figcaption{font-size:15px;line-height:1.45}
 @media(max-width:890px){main{padding:14px}article{padding-bottom:430px}}
 </style>
-<nav><strong>纸边</strong><small>离线交互示例　·　回答为预设内容，不连接模型或Overleaf</small><small style="margin-left:auto">试试改绿底段落，或问「Fig. 3 清楚吗？」</small></nav>
+<nav><strong>纸边</strong><small>离线交互示例　·　回答为预设内容，不连接模型或 Overleaf</small><small style="margin-left:auto">只勾一位试试「公式预览」，或勾两位讨论高亮句。</small></nav>
 <main><article>
 <small>Example manuscript <span>04</span></small>
 <h1>Accuracy of the reduced model</h1>
@@ -98,7 +98,6 @@ small,#route,#scope{color:#6e8079;font-size:11.5px}
 #box.mini>*{display:none}
 #box.mini #bubble{display:flex;pointer-events:auto}
 #feed{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 15px 4px;scrollbar-width:thin;scrollbar-color:#c5d8cf transparent}
-#feed:empty::before{display:block;content:"选中一句话，或直接问 Fig. 3";text-align:center;font-size:13px;color:#73877f;margin-top:85px}
 .user{background:#e8f4ee;margin:14px 0 10px auto;padding:7px 11px;border-radius:12px 12px 3px 12px;width:fit-content;max-width:95%;overflow-wrap:anywhere;white-space:pre-wrap}
 .badge{color:#16624d;background:#e2efe9;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;font-weight:600}
 .agy .badge{color:#54469d;background:#eceaff}
@@ -198,8 +197,8 @@ img{max-width:100%;border-radius:6px;display:block}
 #journal>small{margin:2px 6px 6px;color:#61736b;line-height:1.5}
 #journal .row:last-child{border-top:1px solid #e7eeea;padding-top:7px}
 #remember{color:#1b6052}
-#feed:empty:before{content:"选一段文字，或直接问 Fig. 3";margin-top:78px}
-#feed:empty:after{content:"历史记录可在右上角管理";display:block;text-align:center;color:#8b9893;font-size:12px}
+#feed:empty::before{content:"润色段落 · 推敲论证 · 公式与插图排版";display:block;text-align:center;font-size:14px;color:#315f54;margin:clamp(25px,10vh,84px) 0 5px}
+#feed:empty::after{content:"勾一位单独问，勾两位先独立回答再互评";display:block;text-align:center;color:#63756f;font-size:12px}
 
 .mathSrc{display:inline-block;max-width:100%;vertical-align:baseline}
 .snippet .mathSrc{display:inline;padding:0;font:inherit;background-color:transparent;color:inherit;text-decoration:underline dotted #72a99c;text-underline-offset:3px}
@@ -260,24 +259,27 @@ img{max-width:100%;border-radius:6px;display:block}
 <div class="row"><button id="remember">自动保存 · 开</button><button id="clearAll">清空本项目</button></div>
 </div>
 <section id="materials" hidden>
- <div class="row"><strong>全文与附件</strong><button id="doneMat">返回</button></div>
+ <div class="row"><strong>材料</strong><button id="doneMat">返回</button></div>
  <div id="materialScroll">
-  <b>全文 · 关联到当前对话</b>
-  <div id="sources" class="row"><button id="filePaper">项目 ZIP / TeX</button><button id="folderPaper">文件夹</button><button id="editorPaper" hidden>当前文件</button></div>
-  <div id="assembly"></div>
-  <small>只提取主文件和引用的 TeX 文字，不运行 LaTeX。开启后每次提问都发给勾选的服务，两轮用同一版。</small>
-  <details><summary>如何单向备份整个项目？</summary><small>如果账号提供 Git 集成，在电脑上打开 PaperEdge 文件夹里的 Backup.command（macOS），输入官方 Git 地址。可选定时备份，再用这里的“项目 ZIP”关联本地 latest.zip。无 Git 权限时可直接选择网页导出的源码 ZIP。备份不回写。</small></details>
+  <b>图与选段</b>
+  <div class="row"><button id="linkPDF">按图号查 PDF</button><button id="watchTex" hidden>本地选段</button></div>
+  <small>选择编译后的 PDF，再问「Fig. 3」。发送前请核对裁剪范围。</small>
   <b>本次附件</b>
+  <div class="row"><button id="addMore">＋ 选附件</button></div>
   <div id="files"></div>
-  <div class="row"><button id="addMore">＋ 选附件</button><button id="linkPDF">按图号查 PDF</button><button id="watchTex" hidden>本地选段</button></div>
-  <small>PDF、Word 仅提取文字。图片请单独添加。附件会随本次讨论发送，之后自动移除。按图号查阅的 PDF 只用来定位截图。</small>
+  <small>只随本题发送。PDF、Word 提取文字，图片请单独添加。</small>
+  <b>关联全文</b>
+  <div id="sources" class="row"><button id="filePaper">项目 ZIP / TeX</button><button id="folderPaper">文件夹</button><button id="editorPaper" hidden>当前文件</button></div>
+  <small>从主文件展开 TeX 正文。关联后，本对话的每次提问和交叉讨论都会发送正文。</small>
+  <div id="assembly"></div>
+  <details><summary>如何单向备份整个项目？</summary><small>如果账号提供 Git 集成，在电脑上打开 PaperEdge 文件夹里的 Backup.command（macOS），输入官方 Git 地址。可选定时备份，再用这里的“项目 ZIP”关联本地 latest.zip。无 Git 权限时可直接选择网页导出的源码 ZIP。备份不回写。</small></details>
   <div id="materialError" class="warn" role="status"></div>
  </div>
 </section>
 
 <div id="feed" role="log" aria-live="polite"></div>
-<div id="bottom"><div id="peopleRow"><div id="people"></div><button id="fullButton" title="全文与附件">全文</button></div><div id="chips"></div><div id="scope"></div>
-<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="右键传入选文，或粘贴问题…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
+<div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，勾两位先独立回答再交叉讨论"></div><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
+<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="问这一段，或粘贴内容…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
 document.documentElement.append(root);
 const $=id=>sh.getElementById(id),box=$('box'),feed=$('feed'),input=$('q');
 const labels={cx:'Codex',agy:'Antigravity'};
@@ -759,7 +761,7 @@ function syncControls(){
  for(const b of mat.querySelectorAll('button,select'))b.disabled=locked;
  $('fullButton').disabled=locked;$('attach').disabled=locked;
  $('fullButton').classList.toggle('linked',!!linked);
- $('fullButton').textContent=linked?'全文 ✓':'全文';
+ $('fullButton').textContent=linked?'全文 ✓':'材料';
  const chips=$('chips');chips.replaceChildren();
  if(linked){
   const b=el(chips,'button','',linked.doc.used.length+' 个文件 · '+linked.doc.length.toLocaleString()+' 字符');
@@ -775,7 +777,10 @@ function showMaterials(show){
  hideMath();mat.hidden=!show;
  feed.inert=show;$('bottom').inert=show;
  for(const id of ['gear','pastBtn'])$(id).disabled=show;
- if(show){draft=linked;paintMaterials();$('materialScroll').scrollTop=0}
+ if(show){
+  draft=linked;paintMaterials();$('materialScroll').scrollTop=0;
+  if(linked)$('assembly').scrollIntoView({block:'nearest'})
+ }
  else{draft=null;syncControls();input.focus({preventScroll:true});scope();readScope()}
 }
 function paintMaterials(){
@@ -795,7 +800,7 @@ function paintMaterials(){
   };
   el(bar,'button','','重新读取').onclick=()=>loading(async()=>{draft=await assemble(draft.source,info.main)});
   el(bar,'button','','移除').onclick=()=>{draft=linked=null;paintMaterials()}
- }else el(out,'small','','未关联。优先选 Overleaf 导出的源码 ZIP 或同步目录。');
+ }
  const fs=$('files');fs.replaceChildren();
  for(const item of extras){
    const card=el(fs,'div','file');
@@ -807,12 +812,15 @@ function paintMaterials(){
 async function loading(fn){
  if(busy||reading||demo)return;
  if(mat.hidden)showMaterials(true);
+ const previous=draft;
  reading=true;syncControls();$('materialError').textContent='本机读取中…';
  let err='';
  try{await fn()}catch(e){err=e.message||'无法读取文件。'}
  finally{
   reading=false;paintMaterials();
   if(err){$('materialError').textContent=err;$('materialScroll').scrollTop=$('materialScroll').scrollHeight}
+  else if(draft!==previous)$('assembly').scrollIntoView({block:'nearest'});
+  else if(extras.length)$('files').scrollIntoView({block:'nearest'})
  }
 }
 async function folderFiles(source){
@@ -912,7 +920,6 @@ async function addFiles(){
    }
    if(errors.length)throw Error(errors.join(' / '))
  });
- if(extras.length)$('materialScroll').scrollTop=$('materialScroll').scrollHeight
 }
 function resetMaterials(){
  selected=baseline=changed='';texFile=null;extras=[];linked=draft=null;pendingImage=null;cachedPDF=null;figRequest=null;preview=null;notice='';
@@ -925,7 +932,7 @@ async function checkDocument(){
  catch(e){throw Error('全文读取失败，请重新关联或移除。'+e.message)}
  const prev=linked.doc;
  if(latest.doc.text!==prev.text||JSON.stringify(latest.doc.used)!==JSON.stringify(prev.used)||JSON.stringify(latest.doc.warnings)!==JSON.stringify(prev.warnings)){
-  linked=latest;throw Error('正文已更新。请点「全文」查看新版本，确认后再次发送。')
+  linked=latest;throw Error('正文已更新。请点「全文 ✓」查看新版本，确认后再次发送。')
  }
  return {text:prev.text,partial:!!prev.warnings.length}
 }
@@ -1100,6 +1107,7 @@ function refresh(){
  syncControls();
  $('pastBtn').disabled=busy;$('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
  const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
+ $('route').title=n>1?'两位分别回答，再互看首轮意见，各回应一次。完整讨论共 4 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
  $('send').disabled=busy||!n||!input.value.trim();
  input.style.height='auto';input.style.height=Math.min(106,Math.max(30,input.scrollHeight))+'px';
  for(const c of sh.querySelectorAll('input'))c.disabled=busy||!ready[c.value]
@@ -1147,7 +1155,7 @@ function scope(){
  if(num<0){s.textContent='一次讨论一张图，请保留一个图号';return}
  if(!num){
   if(!demo&&preview?.text)details(s,preview.kind+' · '+preview.text.replace(/\s+/g,' ').slice(0,23)+'…',preview.text);
-  if(!demo&&!linked&&!extras.length&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='可右键传入选文，＋ 添加附件。';
+  if(!demo&&!linked&&!extras.length&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='选中文字后右键，选择「用纸边讨论所选文字」。';
   if(!demo)attachmentControls(s);
   return
  }
@@ -1174,7 +1182,7 @@ async function extract(num){
   if(num!==3)throw Error('演示稿只有 Fig. 3');
   return {caption:'Fig. 3 · 示意曲线，无实验数据',source:'示例稿',image:document.getElementById('chart').src}
  }
- if(!attachmentPdf())throw Error('点「全文 → 按图号查 PDF」，或直接粘贴截图。');
+ if(!attachmentPdf())throw Error('点「材料 → 按图号查 PDF」，或直接粘贴截图。');
  const blob=await current(attachmentPdf());
  if(blob.size>22*1024*1024)throw Error('PDF 超过 22 MB，可粘贴图片。');
  if(!(await blob.slice(0,5).text()).startsWith('%PDF-'))throw Error('请先编译。');
@@ -1225,8 +1233,8 @@ function fake(id,q,peers){
   \label{eq:temperature-error}
 \end{equation}`)+'\n'+block('公式引用',String.raw`Equation~\eqref{eq:temperature-error} defines the temperature discrepancy.`):'若没有加载 amsmath，可使用普通引用。\n'+block('公式引用',String.raw`The error is defined in Eq.~(\ref{eq:temperature-error}).`)
  }
- if(cross)return id==='cx'?'同意分开讨论模型间差异与实验误差。':'建议保留四个测站的限定。';
- return id==='cx'?'这里能支持模型之间的一致性。建议替换选中的句子。\n'+block('正文替换','The reduced model closely follows the reference model at the four stations examined.'):'可单独交代实验验证。\n'+block('正文补充','We assess agreement with the measurements separately.')
+ if(cross)return id==='cx'?'同意分开写。要保留比较级，需给出两个模型在相同测站相对实验值的误差。':'我会保留“四个测站”。如果下文没有实验对比，就删掉我建议补的那一句。';
+ return id==='cx'?'两个模型吻合，推不出哪个更接近实验。\n'+block('正文替换','The reduced model closely follows the reference model at the four stations examined.'):'“more accurately” 是和谁比？建议另写一句。\n'+block('正文补充','We assess agreement with the measurements separately.')
 }
 async function stage(ids,ctx,turn,prev={}){
  const cross=Object.keys(prev).length>0;
@@ -1330,7 +1338,7 @@ input.onkeydown=e=>{
 };
 if(demo){
  root.id='paper-demo';$('mark').hidden=false;ready={cx:true,agy:true};renderTeam();toggle();
- input.value='这段结论证据够吗？帮我改一下。';refresh();send({}).then(()=>feed.scrollTop=0)
+ input.value='这里用 therefore 合适吗？怎么改？';refresh();send({}).then(()=>feed.scrollTop=0)
 }else refresh()
 })();
 </script>

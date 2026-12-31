@@ -14,8 +14,8 @@ sh.innerHTML=`<style>/*STYLE*//*ACCENT*//*EXTRACSS*/</style>
 <button id="bubble" title="点击打开，按住拖动" class="row"><img alt="" src="data:image/png;base64,PAPER_ICON_DATA">讨论</button>
 <header class="row" title="按住标题栏拖动浮窗"><svg class="grip" width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.25"/><circle cx="9" cy="4" r="1.25"/><circle cx="3" cy="9" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="3" cy="14" r="1.25"/><circle cx="9" cy="14" r="1.25"/></svg><img class="brand" alt="" src="data:image/png;base64,PAPER_ICON_DATA"><strong>纸边</strong><span id="mark" hidden>预设演示</span><span id="route"></span><button hidden id="stop" title="停止当前回答">停止</button><button id="pastBtn" title="项目历史与新对话" aria-label="历史记录" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7.2M3 5v6h6M12 7v5l3 2"/></svg></button><button id="gear" title="模型与设置" aria-label="模型与设置" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button><button id="fold" aria-label="收起" title="收起">−</button></header><!--SETTINGS--><!--HISTORY--><!--MATERIALS-->
 <div id="feed" role="log" aria-live="polite"></div>
-<div id="bottom"><div id="peopleRow"><div id="people"></div><button id="fullButton" title="全文与附件">全文</button></div><div id="chips"></div><div id="scope"></div>
-<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="右键传入选文，或粘贴问题…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
+<div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，勾两位先独立回答再交叉讨论"></div><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
+<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="问这一段，或粘贴内容…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
 document.documentElement.append(root);
 const $=id=>sh.getElementById(id),box=$('box'),feed=$('feed'),input=$('q');
 const labels={cx:'Codex',agy:'Antigravity'};
@@ -54,6 +54,7 @@ function refresh(){
  syncControls();
  $('pastBtn').disabled=busy;$('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
  const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
+ $('route').title=n>1?'两位分别回答，再互看首轮意见，各回应一次。完整讨论共 4 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
  $('send').disabled=busy||!n||!input.value.trim();
  input.style.height='auto';input.style.height=Math.min(106,Math.max(30,input.scrollHeight))+'px';
  for(const c of sh.querySelectorAll('input'))c.disabled=busy||!ready[c.value]
@@ -101,7 +102,7 @@ function scope(){
  if(num<0){s.textContent='一次讨论一张图，请保留一个图号';return}
  if(!num){
   if(!demo&&preview?.text)details(s,preview.kind+' · '+preview.text.replace(/\s+/g,' ').slice(0,23)+'…',preview.text);
-  if(!demo&&!linked&&!extras.length&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='可右键传入选文，＋ 添加附件。';
+  if(!demo&&!linked&&!extras.length&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='选中文字后右键，选择「用纸边讨论所选文字」。';
   if(!demo)attachmentControls(s);
   return
  }
@@ -128,7 +129,7 @@ async function extract(num){
   if(num!==3)throw Error('演示稿只有 Fig. 3');
   return {caption:'Fig. 3 · 示意曲线，无实验数据',source:'示例稿',image:document.getElementById('chart').src}
  }
- if(!attachmentPdf())throw Error('点「全文 → 按图号查 PDF」，或直接粘贴截图。');
+ if(!attachmentPdf())throw Error('点「材料 → 按图号查 PDF」，或直接粘贴截图。');
  const blob=await current(attachmentPdf());
  if(blob.size>22*1024*1024)throw Error('PDF 超过 22 MB，可粘贴图片。');
  if(!(await blob.slice(0,5).text()).startsWith('%PDF-'))throw Error('请先编译。');
@@ -179,8 +180,8 @@ function fake(id,q,peers){
   \label{eq:temperature-error}
 \end{equation}`)+'\n'+block('公式引用',String.raw`Equation~\eqref{eq:temperature-error} defines the temperature discrepancy.`):'若没有加载 amsmath，可使用普通引用。\n'+block('公式引用',String.raw`The error is defined in Eq.~(\ref{eq:temperature-error}).`)
  }
- if(cross)return id==='cx'?'同意分开讨论模型间差异与实验误差。':'建议保留四个测站的限定。';
- return id==='cx'?'这里能支持模型之间的一致性。建议替换选中的句子。\n'+block('正文替换','The reduced model closely follows the reference model at the four stations examined.'):'可单独交代实验验证。\n'+block('正文补充','We assess agreement with the measurements separately.')
+ if(cross)return id==='cx'?'同意分开写。要保留比较级，需给出两个模型在相同测站相对实验值的误差。':'我会保留“四个测站”。如果下文没有实验对比，就删掉我建议补的那一句。';
+ return id==='cx'?'两个模型吻合，推不出哪个更接近实验。\n'+block('正文替换','The reduced model closely follows the reference model at the four stations examined.'):'“more accurately” 是和谁比？建议另写一句。\n'+block('正文补充','We assess agreement with the measurements separately.')
 }
 async function stage(ids,ctx,turn,prev={}){
  const cross=Object.keys(prev).length>0;
@@ -284,6 +285,6 @@ input.onkeydown=e=>{
 };
 if(demo){
  root.id='paper-demo';$('mark').hidden=false;ready={cx:true,agy:true};renderTeam();toggle();
- input.value='这段结论证据够吗？帮我改一下。';refresh();send({}).then(()=>feed.scrollTop=0)
+ input.value='这里用 therefore 合适吗？怎么改？';refresh();send({}).then(()=>feed.scrollTop=0)
 }else refresh()
 })();
