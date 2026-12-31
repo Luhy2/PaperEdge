@@ -1,6 +1,6 @@
 # 纸边使用说明
 
-[中文首页](../README.zh-CN.md) · [English](../README.md)
+[返回纸边首页](../README.md)
 
 在 Overleaf 的小浮窗里润色一句话、推敲一段论证，或把公式和插图排好。
 
@@ -29,12 +29,37 @@ python3 -m venv .venv
 .venv/bin/python install.py check
 ```
 
-3. 在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，选择「加载已解压的扩展程序」，指向 `extension` 文件夹。核对扩展 ID 与终端显示一致。
-4. 刷新 Overleaf 项目网页，点击「讨论 → 更多」选择通道。若未识别程序，可用 `--codex`、`--agy`、`--codebuddy`、`--dsh` 或 `--qodercn` 在安装命令后指定相应绝对路径。
-
 只用文字、粘贴图片或预览公式时，以上步骤就够了。需要从 PDF 提取文字或按图号裁图时，再在原目录运行 `.venv/bin/python -m pip install -r requirements.txt`。
 
 macOS 做过本地测试。Linux 登记路径尚未实测。暂未提供 Windows 安装器。公开版仅匹配 overleaf.com 和 www.overleaf.com 的普通项目页，不含校内独立站点。已在模拟项目页测试交互流程，尚未用登录后的云端项目做端到端验证。
+
+## 安装后怎么用
+
+1. **在 Chrome 启用纸边**　打开 `chrome://extensions`，开启右上角的「开发者模式」，点左上角「加载未打包的扩展程序」。选择解压后的 **`PaperEdge-0.7.0/extension`** 文件夹。确认「PaperEdge · 纸边」卡片的开关已打开，ID 和安装命令打印的一致。Edge 用户从 `edge://extensions` 进入。
+2. **回到 Overleaf**　打开 [Overleaf](https://www.overleaf.com/) 中的一个可编辑项目。如果安装前已经打开了项目，请刷新一次。右下角出现「讨论」按钮就说明扩展已加载。点它展开浮窗。
+3. **问第一句**　选中一两句非敏感文字，右键点「用纸边讨论所选文字」。如果看不到这个选项，直接把原文和问题粘贴到浮窗。核对「选区」，勾选一位已配置的 Agent，其他通道在「更多」里。输入“把这两句合成一句，保留所有数值”，按 Enter 或点击 ↑ 发送。
+4. **把修改贴回去**　鼠标移到回复中的公式上预览。点所需片段旁的「复制」，再粘贴到编辑器。纸边不会自动改动原稿。
+
+<details>
+<summary><strong>看图操作</strong>　Chrome 开关 →「讨论」入口 → 选文和发送</summary>
+
+**① 打开开发者模式并加载扩展。** 先看右上角的开关，再看左上角的加载按钮。以后更新文件时，点扩展卡片下方的圆形刷新箭头，再刷新项目页。
+
+![Chrome 扩展程序页，右上角已开启开发者模式，左上角是加载未打包的扩展程序，纸边卡片已启用](start/chrome-zh.png)
+
+**② 刷新项目页。** 首次使用时，「讨论」在右下角。如果之前拖动过它，请查看上次停放的位置。
+
+![示例项目页右下角的纸边讨论按钮](start/open-zh.png)
+
+**③ 核对原文，再发送。** 下图已选中一段测试文字和一位 Agent，点输入框右侧的箭头即可提问。Shift + Enter 可以换行。
+
+![选文、已勾选的 Codex、右侧更多入口和待发送的示例问题](start/ask-zh.png)
+
+*第一张是 Chrome 扩展管理页。后两张用本地示例页展示实际安装的纸边浮窗，方便看清操作位置。*
+
+</details>
+
+**没有出现「讨论」？** 公开版匹配 `overleaf.com` 和 `www.overleaf.com` 的 `/project/…` 编辑页。先确认打开的是项目编辑页，再检查扩展开关并刷新页面。浮窗已出现但无法回答时，请查看[配置与登录检查](providers.zh-CN.md#检查和排障)。
 
 ## 边写边用
 

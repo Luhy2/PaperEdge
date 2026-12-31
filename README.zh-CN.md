@@ -2,7 +2,163 @@
 
 <h1 align="center">纸边 · PaperEdge</h1>
 
-<p align="center"><a href="README.md" lang="en">English</a> · <strong>简体中文</strong></p>
+<details name="paperedge-language" lang="en">
+<summary><strong>English</strong></summary>
+
+**A lightweight writing companion for Overleaf.** Polish a paragraph, question a claim, or fix the layout of an equation or figure, right beside your draft.
+
+**Ask one agent or bring several into the discussion.** Choose Codex, Antigravity, DeepSeek (API or DSH), WorkBuddy (China or International), or Qoder CN. Each selected agent answers independently before a single exchange.
+
+## Install
+
+Use Chrome or Edge, Python 3.9+ and **one** configured agent. Tested on macOS. Linux registration is untested. Windows installation is not yet supported.
+
+**[Set up your provider](docs/providers.md)** · Already signed in to Codex CLI or Antigravity CLI? Continue below. For DeepSeek, WorkBuddy or Qoder CN, run `python3 providers.py` from the extracted folder or open `Connect.command` on macOS. No Codex or Antigravity account is required.
+
+<details>
+<summary><strong>Install with an agent</strong> — copy this prompt into a local coding agent</summary>
+
+```text
+Install PaperEdge v0.7.0 on this computer.
+Use https://github.com/Luhy2/PaperEdge
+Check for macOS or Linux, Chrome or Edge and Python 3.9+.
+Use the v0.7.0 tag in a stable user-owned folder such as ~/PaperEdge.
+Inspect the README, docs/providers.md, providers.py and install.py first. Preserve existing files.
+Use my preferred provider. If I have not chosen one, ask which one I want.
+Codex CLI, Antigravity CLI, DeepSeek API or DSH, WorkBuddy CN or International
+and Qoder CN are supported. One is enough. Guide me through only the selected setup.
+Let me run python3 providers.py for interactive sign-in or key entry on my own terminal.
+Never request or display credentials. Ask me before installing extra client software.
+From the project root run these commands, stopping on errors.
+python3 -m venv .venv
+.venv/bin/python install.py install
+.venv/bin/python install.py check
+
+Use --codex, --agy, --dsh, --codebuddy or --qodercn for custom CLI paths as needed.
+Skip optional PDF packages unless requested. Leave logins and credentials to me.
+Verify the output says Registered for my browser. Report missing prerequisites or conflicts.
+Give me the expected extension ID and the absolute path to the extension subfolder.
+Walk me through Load unpacked in the browser, checking the ID and refreshing Overleaf.
+Do not send my manuscript or run a paid model request to test the installation.
+```
+
+The installer registers the local helper. Finish in the browser by enabling developer mode and loading the `extension` folder.
+
+</details>
+
+<details>
+<summary><strong>Install manually</strong> — download the ZIP and run three commands</summary>
+
+1. [Download PaperEdge 0.7.0](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-0.7.0.zip). Unzip it into a stable folder and open a terminal in the directory containing `install.py`.
+2. [Configure one agent](docs/providers.md) if needed. Run `python3 providers.py status` to inspect the optional routes. Register and check the local helper without administrator privileges.
+
+   ```sh
+   python3 -m venv .venv
+   .venv/bin/python install.py install
+   .venv/bin/python install.py check
+   ```
+
+   If needed, append the executable path with `--codex`, `--agy`, `--dsh`, `--codebuddy` or `--qodercn` to the install command. Rerun the check and look for `Registered` next to your browser’s path.
+
+**Optional PDF support.** To extract PDF text or crop figures, run `.venv/bin/python -m pip install -r requirements.txt` in the same directory. Prose, pasted images and math previews work without these packages.
+
+</details>
+
+## After installation
+
+1. **Enable PaperEdge in Chrome.** Open `chrome://extensions`, turn on **Developer mode** at the top right and click **Load unpacked** at the top left. Select the extracted **`PaperEdge-0.7.0/extension`** folder. Check that the **PaperEdge · 纸边** card is enabled and its ID matches the installer output. In Edge, start at `edge://extensions`.
+2. **Open your project.** Open an editable project on [Overleaf](https://www.overleaf.com/). Refresh the tab if it was already open. Look for **讨论** (Discuss) at the bottom right and click it to open the panel.
+3. **Ask your first question.** Select a short, non-sensitive passage. Right-click and choose **用纸边讨论所选文字**. If the editor replaces the menu, paste the text and question into the panel. Check **选区** (selection), choose one configured agent and use **更多** (More) to find other agents. Try “Combine these sentences and keep all the numbers.” Press Enter or click ↑ to send.
+4. **Apply an edit.** Hover over a formula to preview it. Click **复制** (Copy) beside a snippet and paste it into your draft. PaperEdge leaves the original text untouched.
+
+<details>
+<summary><strong>View screenshots</strong> · Chrome settings → Discuss button → First question</summary>
+
+**① Enable developer mode and load the extension.** Look at the top-right switch and top-left button. After an update, use the circular reload arrow on the extension card, then refresh the project tab.
+
+![Chrome Extensions showing Developer mode on, Load unpacked and the enabled PaperEdge card](docs/start/chrome-en.png)
+
+**② Refresh the project page.** The **讨论** button starts at the bottom right. If you moved it earlier, look in its last position.
+
+![The PaperEdge Discuss button at the bottom right of a sample project](docs/start/open-en.png)
+
+**③ Check the excerpt before sending.** The panel shows the selected passage, a single agent and a question ready to send. Shift + Enter adds a line break.
+
+![The selected text, active Codex checkbox, More control and question beside the Send arrow](docs/start/ask-en.png)
+
+*The first screenshot shows Chrome's extension manager. The next two show the installed panel on a local sample page. The Chinese button labels match the extension.*
+
+</details>
+
+**No Discuss button?** The public build matches `/project/…` editor pages on `overleaf.com` and `www.overleaf.com`. Check that you are in the editor, verify the extension is enabled and refresh the tab. If the panel opens but an agent cannot reply, see [sign-in and troubleshooting](docs/providers.md#verify-and-troubleshoot).
+
+[Try the offline demo](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-demo.html) · [Privacy](PRIVACY.md) · [License](LICENSE)
+
+![PaperEdge showing the peak of a Gaussian density as a typeset hover preview and a copyable English caption](docs/preview-en.png)
+
+*This example was rendered in Chrome with English labels for the illustration. The installed interface is in Chinese and supports English replies. [See a live Codex reply in the extension](docs/preview.png).*
+
+## More questions to try
+
+| While writing | Ask |
+| --- | --- |
+| Tighten the prose | “Make these two sentences one. Keep the numbers and citation keys.” |
+| Check the argument | “Does agreement between two models justify *therefore* in this sentence about experimental accuracy?” |
+| Fit an equation | “Break this equation across two lines with a single number. Keep its label.” |
+| Adjust a figure | “Make this figure 85% of the column width. Leave the caption and label alone.” |
+
+**Try it offline.** Open the downloaded demo or the repository’s [index.html](index.html) in your browser. The sample shows both agents discussing *therefore*. Uncheck one and ask about `Fig. 3`. The replies are scripted. No installation, sign-in or model calls are needed.
+
+A single agent makes one request. A complete group discussion makes two requests per agent, so three agents make six. If any first answer is missing, the exchange is skipped. Each selected service receives your question and materials. During the exchange it also sees every other first answer. Check [what is sent and saved](PRIVACY.md) before sharing private work.
+
+## In the floating panel
+
+- **Math and LaTeX.** Hover over a highlighted expression or focus it with Tab. Escape closes the local preview. Copying keeps the original TeX. Custom macros may show only the source.
+- **Figures.** Use **材料 → 按图号查 PDF** to choose a compiled PDF and ask about `Fig. 3`. Check the crop first, or paste a screenshot.
+- **Agents.** Open **更多** and select the participants. The sliders open **更多 Agent** for optional models and reasoning levels. See [accounts, images and troubleshooting](docs/providers.md).
+- **Move and resize.** Drag the header or collapsed button to move the panel. Drag an edge or corner to resize it. The browser remembers your preferred size and position.
+- **Settings and history.** Use the sliders to set model, reasoning effort, language, length and timeout. The clock opens local history, which keeps up to 50 completed questions per project by default. You can turn off saving and delete conversations separately.
+- **Optional context.** Attach files with **＋** for one question. Under **材料**, add a local TeX file for nearby context or link a manuscript from TeX, a folder or a project ZIP. **全文 ✓** indicates that each question includes the linked manuscript. An optional standalone Git utility saves one-way snapshots. [Details and limits](docs/projects.md)
+
+**Updating an unpacked installation.** Keep the same extension directory and ID. Reload PaperEdge in the browser's extension manager, then refresh the project tab.
+
+**Client setup and removal.** [Check login and model access](docs/providers.md#verify-and-troubleshoot) and rerun installation after changing CLI paths. Before moving or deleting the project directory, run `.venv/bin/python install.py uninstall` and remove the extension in the browser. Separate credentials and client installations remain in your user directory.
+
+## Scope and limits
+
+This preview targets HTTPS project pages at `www.overleaf.com` and `overleaf.com` with a 24-character hexadecimal project ID. It does not target dashboards, read links, or institutional domains. It uses the browser selection menu, pasted material and files you choose. It does not crawl the editor, fetch documents from project endpoints, read cookies, or automatically synchronize cloud changes. Use material you are authorized to share and follow [Overleaf's terms](https://www.overleaf.com/legal) and your institution's rules.
+
+A local TeX attachment works best with a synchronized local file. A matching selection can be expanded when the text occurs only once. When the browser supplies a file handle, focusing the composer can detect the first changed paragraph since the last read. With a static file selection, reattach after edits. The local preview may differ from the cloud version.
+
+PDF support assumes a selectable caption below the figure, with a prefix such as `Fig. 3:` or `Figure 3.`. It is a best-effort crop, not object recognition. It may include surrounding text. Multi-column layouts, scanned or rotated pages, duplicate numbers and unusual captions may require a pasted screenshot. Limits are 22 MB and 300 pages per PDF, 2 MB per TeX file and 5 MB per pasted image. Ask about one figure at a time.
+
+The preview has been checked with offline Chrome and Edge interaction tests, simulated project routing, local PDFs and native registration. The loaded extension also received a live Codex reply on an isolated test page. **An authenticated Overleaf Cloud session has not been tested.** Browser and client updates can change behavior. This is an independent project, without affiliation with Overleaf, OpenAI or Google.
+
+## Development
+
+The repository contains the unpacked extension and a standalone demo. Edit the sources, then run `python3 build.py` to rebuild `extension/panel.js` and `index.html`. Reload the extension and the project tab. The native helper communicates through browser native messaging and does not open a network listener.
+
+```sh
+node tests/sites.mjs
+node tests/history.mjs
+.venv/bin/python tests/project.py
+node tests/caption.mjs
+.venv/bin/python tests/installation.py
+.venv/bin/python tests/local.py
+```
+
+Additional tests on macOS with Chrome, Edge, Node 22+ and a populated offline Tectonic cache are described in [the test guide](tests/README.md). Use synthetic samples for issues. Do not attach credentials, manuscripts or private project URLs.
+
+## License
+
+Source available under [MIT + NO CLAUDE, MITNC-1.0](LICENSE), identified as `LicenseRef-MITNC-1.0`. This license contains an exclusion and is distinct from standard MIT. See the [versioned license source](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE).
+
+PDF support uses [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) and [Pillow](https://github.com/python-pillow/Pillow). Dependencies and separately installed clients retain their own licenses and terms. The client executables and PDF binaries are installed separately. Math previews bundle [KaTeX](https://katex.org/) 0.19.6 from the npm package (dist/katex.min.js), under its [MIT license](extension/vendor/KaTeX-LICENSE.txt).
+
+</details>
+
+<details name="paperedge-language" lang="zh-CN" open>
+<summary><strong>简体中文</strong></summary>
 
 **写到哪，讨论到哪。** 在 Overleaf 旁边打开一个轻量浮窗，润色一段话，推敲一句结论，或调整公式和插图的排版。
 
@@ -56,12 +212,37 @@ python3 -m venv .venv
 
    若找不到客户端，在安装命令后用 `--codex`、`--agy`、`--dsh`、`--codebuddy` 或 `--qodercn` 指定可执行文件绝对路径，再运行检查命令。确认对应浏览器的路径前显示 `Registered`。
 
-3. 打开 `chrome://extensions` 或 `edge://extensions`，开启**开发者模式**，点击**加载已解压的扩展程序**，选中项目里的 **extension** 子目录。核对扩展 ID 与终端显示的一致。
-4. 刷新 Overleaf 项目页。点击右下角「讨论 → 更多」，先勾选一位，用一小段非敏感文字试用。
-
 **PDF 功能可选。** 需要从 PDF 提取文字或按图号裁图时，在同一目录运行 `.venv/bin/python -m pip install -r requirements.txt`。只处理文字、粘贴图片或预览公式时可跳过。
 
 </details>
+
+## 安装后怎么用
+
+1. **在 Chrome 启用纸边**　打开 `chrome://extensions`，开启右上角的「开发者模式」，点左上角「加载未打包的扩展程序」。选择解压后的 **`PaperEdge-0.7.0/extension`** 文件夹。确认「PaperEdge · 纸边」卡片的开关已打开，ID 和安装命令打印的一致。Edge 用户从 `edge://extensions` 进入。
+2. **回到 Overleaf**　打开 [Overleaf](https://www.overleaf.com/) 中的一个可编辑项目。如果安装前已经打开了项目，请刷新一次。右下角出现「讨论」按钮就说明扩展已加载。点它展开浮窗。
+3. **问第一句**　选中一两句非敏感文字，右键点「用纸边讨论所选文字」。如果看不到这个选项，直接把原文和问题粘贴到浮窗。核对「选区」，勾选一位已配置的 Agent，其他通道在「更多」里。输入“把这两句合成一句，保留所有数值”，按 Enter 或点击 ↑ 发送。
+4. **把修改贴回去**　鼠标移到回复中的公式上预览。点所需片段旁的「复制」，再粘贴到编辑器。纸边不会自动改动原稿。
+
+<details>
+<summary><strong>看图操作</strong>　Chrome 开关 →「讨论」入口 → 选文和发送</summary>
+
+**① 打开开发者模式并加载扩展。** 先看右上角的开关，再看左上角的加载按钮。以后更新文件时，点扩展卡片下方的圆形刷新箭头，再刷新项目页。
+
+![Chrome 扩展程序页，右上角已开启开发者模式，左上角是加载未打包的扩展程序，纸边卡片已启用](docs/start/chrome-zh.png)
+
+**② 刷新项目页。** 首次使用时，「讨论」在右下角。如果之前拖动过它，请查看上次停放的位置。
+
+![示例项目页右下角的纸边讨论按钮](docs/start/open-zh.png)
+
+**③ 核对原文，再发送。** 下图已选中一段测试文字和一位 Agent，点输入框右侧的箭头即可提问。Shift + Enter 可以换行。
+
+![选文、已勾选的 Codex、右侧更多入口和待发送的示例问题](docs/start/ask-zh.png)
+
+*第一张是 Chrome 扩展管理页。后两张用本地示例页展示实际安装的纸边浮窗，方便看清操作位置。*
+
+</details>
+
+**没有出现「讨论」？** 公开版匹配 `overleaf.com` 和 `www.overleaf.com` 的 `/project/…` 编辑页。先确认打开的是项目编辑页，再检查扩展开关并刷新页面。浮窗已出现但无法回答时，请查看[配置与登录检查](docs/providers.zh-CN.md#检查和排障)。
 
 [下载离线演示](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-demo.html) · [详细使用说明](docs/zh.md) · [数据与权限](PRIVACY.md) · [许可证](LICENSE)
 
@@ -69,9 +250,7 @@ python3 -m venv .venv
 
 *上图在 Chrome 中用中文示例论文和预设回复演示公式预览。另有一张[扩展收到 Codex 实际回复的截图](docs/preview.png)。*
 
-## 先试一段话
-
-在 Overleaf 里选中文字，右键选择「用纸边讨论所选文字」，核对选段再提问。编辑器接管右键菜单时可以直接粘贴。回答中的 LaTeX 可逐段复制，由你决定贴回哪几段。纸边不会自动修改原稿。
+## 还可以这样问
 
 | 想做的事 | 可以这样问 |
 | --- | --- |
@@ -118,3 +297,5 @@ python3 -m venv .venv
 本项目以 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 公开源码，标识为 `LicenseRef-MITNC-1.0`，包含特定排除条款，与标准 MIT 有区别。详见[原版许可证](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。
 
 PDF 功能使用 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) 和 [Pillow](https://github.com/python-pillow/Pillow)。公式预览包含按 [MIT 许可证](extension/vendor/KaTeX-LICENSE.txt) 分发的 [KaTeX](https://katex.org/) 0.19.6。各依赖和另行安装的客户端保留各自的许可与条款。
+
+</details>
