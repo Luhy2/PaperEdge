@@ -20,7 +20,17 @@ const root=document.createElement('div');
 const sh=root.attachShadow({mode:demo?'open':'closed'});
 sh.innerHTML=`<style>:host{all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483646!important;display:block!important}
 *{box-sizing:border-box}
-#box{position:absolute;right:22px;bottom:24px;width:min(356px,calc(100vw - 16px));height:min(464px,calc(100dvh - 16px));display:flex;flex-direction:column;color:#22332f;background:#fff;border:1px solid #d6e0dc;border-radius:18px;box-shadow:0 10px 42px #1c39251b,0 2px 6px #1531210c;font:14px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;pointer-events:auto;text-align:left}
+#box{position:absolute;right:22px;bottom:24px;--panel-width:356px;--panel-height:464px;width:min(var(--panel-width),calc(100% - 16px));height:min(var(--panel-height),calc(100% - 16px));color:#22332f;background:#fff;border:1px solid #d6e0dc;border-radius:18px;box-shadow:0 10px 42px #1c39251b,0 2px 6px #1531210c;font:14px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:auto;text-align:left}
+#panelContent{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:17px}
+.resize{position:absolute;z-index:5;touch-action:none;user-select:none}
+.resize.n,.resize.s{height:8px;left:12px;right:12px;cursor:ns-resize}
+.resize.w,.resize.e{width:8px;top:12px;bottom:12px;cursor:ew-resize}
+.resize.nw,.resize.se,.resize.ne,.resize.sw{width:17px;height:17px;cursor:nwse-resize}
+.resize.ne,.resize.sw{cursor:nesw-resize}
+.resize.n,.resize.nw,.resize.ne{top:-5px}
+.resize.s,.resize.sw,.resize.se{bottom:-5px}
+.resize.w,.resize.nw,.resize.sw{left:-5px}
+.resize.e,.resize.ne,.resize.se{right:-5px}
 button,textarea,input{font:inherit;color:inherit;outline:none}
 button{background:none;border:0;cursor:pointer;padding:0;display:grid;place-items:center}
 button:hover{background:#eef4f0}
@@ -47,7 +57,8 @@ small,#route,#scope{color:#6e8079;font-size:11.5px}
 .body{margin:3px 0 0 29px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px}
 .divider{font-size:11px;letter-spacing:1px;color:#748780;display:flex;gap:10px;align-items:center;margin:12px 0}
 .divider::after{content:"";height:1px;background:#e5ede9;flex:1}
-#bottom{border-top:1px solid #edf1ee;padding:9px 12px 11px;flex-shrink:0}
+#bottom{border-top:1px solid #edf1ee;padding:9px 12px 11px;flex-shrink:0;display:flex;flex-direction:column;max-height:calc(100% - 94px);overflow-y:auto;overscroll-behavior:contain}
+#peopleRow,#composer{flex:none}
 #people{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:8px}
 label{display:flex;align-items:center;gap:4px;color:#61736b;cursor:pointer;user-select:none;font-size:12px;line-height:22px;border-radius:25px;padding:0 7px;border:1px solid #dce6df}
 input{accent-color:#246f59;width:12px;height:12px;margin:0;cursor:pointer}
@@ -179,7 +190,7 @@ img{max-width:100%;border-radius:6px;display:block}
 </style>
 <section id="box" aria-label="论文讨论" class="mini">
 <button id="bubble" title="点击打开，按住拖动" class="row"><img alt="" src="data:image/png;base64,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">讨论</button>
-<header class="row" title="按住标题栏拖动浮窗"><svg class="grip" width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.25"/><circle cx="9" cy="4" r="1.25"/><circle cx="3" cy="9" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="3" cy="14" r="1.25"/><circle cx="9" cy="14" r="1.25"/></svg><img class="brand" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAKbUlEQVR4nL2ZXZCWZR3G7/dddbCYYXGEMIfGmc6KivKsNJcZvwAXmLIGzXR1UpEPXcdlgZkyM79mOpAcEyqKxZnWPk44UDAldwmopumDsvHjoAQ8U8KFUVin3X36/f73/cK77C7qKl573dd13f/nfp/n/u/7vA+7Sy29S1xwT2fr4PDw54hjMcTIEjiexoaMk6bHC8WmtlT/2Le+Z4D4jjhlA7Pu6WxLVXVDVVVLGK2poqhUDhnCUAAOAQLzhCEjAx0qxixAd4BYW6WBWqq21ustWw4+2tOfJsC4DZx/T+fc4ap6mBO1cSpOhjqEHgxhKACHADHAEOlc6FAxFgmaNb2EoHOsP9XPuHPgsZ69VEZhTAN81zu44MOJ7zgvjBPEEHowhKEAHALEAEOkc6FDxVgkaNb0EoLONZ0wkOrVnQMbe3tSE0Y1UDa/OfECnArQYYh0LnSoRA2GQMVSFqBDZcxa5ppeQtC5X9IcCK/dOPDTE00cb8DbZqiq+ljUGhcROgyRzoUOlajBEEghTC8h6NwvaQ7gECCwTMLjvEKHirEW70RtHk3E7XS8gVnfvaOv8p53ldChYswCdAeItTAEUgjTS4AOGcJQAA4BAvOEISMDHSrGLG666h/42a/mEcmAW6etGhnpq8qCWAgVYxagM+Z8/Pz0qVnnpdnTz6EIKCvFCggwgwB/sP0pMuAcECAwT0otBOhQMWYBOqPWUp83sOmX/bmBu2/vGeFxSYyDvAY0v5ABp02Zkh6+emma/+nPUHvvmHn7cs6Tz/vohVPTyr8cYc4BxFoWoEPFWCRo1pAtR3p+3RENzPzOqjcwnvMcgkq8GzAEUkg//+aNk968mLnqNk8DqnToK+em3n2D0UTUQoAOFWORoFnT/Swc3vKb6TX/hT06NEwDHIIe9EuaA/ic885Pz95xF5PJY8bKZSjgfIe+OoOQookVfz5MAtTjush430BNL4HP8tTptVnf7mwbSUN9jQMVXzLmAofplou+nO5tX0Jh8pixwgY4GTx0dW5A9L5yLDdBPTYeQVMADgECyyTV62keDaxs4/7v80DFl2ws0CGoUtelV6auy64gTx4zVtzqqRi8A1+bSTgBm1j+pwESC6BrAjgECMyTXGupaqWBkaqPknWGAnAIEELXZTZwJfPJY8ZyG+C85DdOakD0/udoboI1ARwCBOZJqSEtqZ4bGOYRSj2KARwCxAC7Lv8AGrjtFk/F+ar0xtc/RhiLaOKPfiTH7kExZuEdON7AsA1QhEq+D4EOla7L5kcT7wefvKszHX7rLU5XpSfnnZO+NPMsqmPR+++j6bY/HCJxcdZqijELwFtqLaWBoeE+joOKOgGGQAphq9l81+XzSaPx4x3PpG1//ytpNBZ8/sJ066WXk07g+o2PsfZvJP5NObOWrrng7DTtLJ7kXqABrieeevVY+ud/32bOBIlyCNBlvaKBtTRQ8RQCE21eX83mu64Y3YAbv/5Hj5DGx+Mrbo9GGnj+1QNp3vfvJXFeTxwC9KDioKZA55peQqbzFp9Ca5fRQOqrLMAQyIow3bCazb/fBoTvwMqezflWEnH+0dcKgc41vQRIDSNAn0I0MMRTyDmVoCs0PQbIDSwgjcbGZ3+btu/Nt0Uz5s/9Qlo2wWP38NGj8W7seeklZgXlOgHiE7t2pf0HXyczgSFkCBCYEg2cSwNpmAasQFdoegyBu/nVVy5g8uGg/cEH0u4XXohrB3AIEBiTGk+haGCIp5CgGLeS0KFidPOODwvtD9yfGxBsAAIElklpoGtZW0o0QHGizSur5y/8cBu4/760+8UX49oQILBMMH6g8ykUDVTDfRWFgA4VY5byDtDEeNjzctO9/C4xZ/bsNO0jHyWNj/b7bOCFfPkQoAcVGqh4CtlANZIfoxY9phizANzNO5px4ODrad69d8eHcjIY7ynVgA3s8hbi2gGdgYYb+BfEBr5FA6mvUVSMRYLm1QuuGtPAE3t2pVWbN5Emh6VfvCg9etPNpLG4eN269Py+fYmLB92DppdAAz6FbMCnUCl6vEjQrHWzeZtohu9A2/fuTkeOHWX23nGqd6D1mmtQrgwbe9BLCNZqjQaGbKCiRhWaAzgEVepm8yc30MCel/mwvUfMmf2JCT8Dz+/fny5eu8bLMtgDppeQybxer9NAJw1UI32xDKZKATgECIwGFo7fwAeNdY8/njZs28Z12QNzvYRM5wT+7JgbGKmG+5hTUwAOAQKddLP51QvbmZxe+ED47KpVaeDNN7kuBQW6B6SYwm9klY9RGxgZ7msUdQgQA1TcfDfjdGP5hg3pF/39XhIgMPZByKYAvB5PIRsYPvEYhQAxQMXo5ruvOr0NbNi+Pa3t6fGSAPHCUDFmATqs16KBDhrIj9GKEdChYlS6r1rEOD0NeNus27LlpO+8g4gYswA96C80NRpYSQOJ34nLgRDoQk03dLf7Diyi8MHBjfth7d25M+1/7TWuw4WEDhVjFqAHFRqIpxANDPMUskY16EFNLyE2391+6gY2PvMMm2r8nM/IctwMntJ/oA68fhB/xRJUHCxRgiEMBehBxcHvM/x5MTfgL/VWoAc1vQRIA+2LGRM3sHLTptS76/ckXs9LsgAdKsYsQGeg4SVkOhc6DCFDgEAnLcnHaDQw3NcoanoMgcO0ZpHvwGIKo3GE2+C6R37ID14vMstrswA9GMJQgM5Aw0vIdC50GEKGAIFlQuQxekFnR+vht/nTIsUo4zEEDkGV1rD57kWjG3Dz7Q89GP9yuibWhgA9GMIICZo1vYRM50J3CBwCBJYJVqUpZ/KnRXKavuy6AZZNa16gQ4DANWy+uYF/HTjAd3593MsuiLUhQA8qDmoKdK7pJWQ6F7oDRA2GQAqIxg9yVTp8bNuO1migddk3elhwA0cSDqqIWQC+ZtGS1L04N+Dm2x96gF/Mj8axWIUH9KDioKZA55peQqbzCJqi4TAEUkA03FFLWwaf+l1HaeC6tuQHmTpH43gWoDO6Fy9JaxhP7N6dVmz6CbV8TNNLgNQwQrBMMByGQAqIhjuEHgxhKKD4qLX8N9Pgkzv6owHRevO1/Ry9JI6HAJ2Bpmlnn50W8qNv726eNBZKXS8BUsMIwTLBcBgCKSjFFKAHQxgK0BloeAk7B7c/15ZAcwNzWdDPxaaxIJh4gaaXkOlc6A6BQ4DAMsFwGNKUjVmAHgxhKEBnoOEG/n/scL3W0vbWtmf3UmXehNabl3ZUI9VmF/oCTS8h07nQHQKHAIFlguEwpCkbswA9GMIIyYwMdBhSpRsHn36uJxWMakC03rS0I1Uj60e4a056IVMkgqYAHAIElgmGO4QOFWMWoAcVBzVFOhc69DtP7GzevBjTgGjtuHZulf63nhdcEicAcUKH0KFizAL0oMIQejCEoQA9qDioKdK50CGyk79EdzZum2aM20ADrR1Xt42MVB0ppSXcWnw2wImTRswCdAYaXkKmc6HDEDIECCwTDIflO76Vv3/2DD69oz9NgFM20IzWjo7WNPTmXGIa4itQbDQownER9ZDRKKXGeaecMXXvwNatA8R3xP8BwG8spHnq+J0AAAAASUVORK5CYII="><strong>纸边</strong><span id="mark" hidden>预设演示</span><span id="route"></span><button hidden id="stop" title="停止当前回答">停止</button><button id="pastBtn" title="项目历史与新对话" aria-label="历史记录" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7.2M3 5v6h6M12 7v5l3 2"/></svg></button><button id="gear" title="模型与设置" aria-label="模型与设置" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button><button id="fold" aria-label="收起" title="收起">−</button></header><div id="settings" hidden>
+<div id="panelContent"><header class="row" title="拖动标题栏移动，拖动边缘或四角调整大小"><svg class="grip" width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.25"/><circle cx="9" cy="4" r="1.25"/><circle cx="3" cy="9" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="3" cy="14" r="1.25"/><circle cx="9" cy="14" r="1.25"/></svg><img class="brand" alt="" src="data:image/png;base64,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"><strong>纸边</strong><span id="mark" hidden>预设演示</span><span id="route"></span><button hidden id="stop" title="停止当前回答">停止</button><button id="pastBtn" title="项目历史与新对话" aria-label="历史记录" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7.2M3 5v6h6M12 7v5l3 2"/></svg></button><button id="gear" title="模型与设置" aria-label="模型与设置" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button><button id="fold" aria-label="收起" title="收起">−</button></header><div id="settings" hidden>
 <div class="row"><strong>模型与思考强度</strong><button id="refetch" type="button">刷新列表</button></div>
 <div class="configRow"><b>Codex</b><div><select id="cxModel" aria-label="Codex 模型"></select><select id="cxEffort" aria-label="Codex 思考强度"></select></div></div>
 <div class="configRow"><b>Antigravity</b><div><select id="agyModel" aria-label="Antigravity 模型"></select><select id="agyEffort" aria-label="Antigravity 思考强度"></select></div></div>
@@ -219,7 +230,7 @@ img{max-width:100%;border-radius:6px;display:block}
 
 <div id="feed" role="log" aria-live="polite"></div>
 <div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，勾两位先独立回答再交叉讨论"></div><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
-<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="问这一段，或粘贴内容…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
+<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="问这一段，或粘贴内容…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></div></section>`;
 document.documentElement.append(root);
 const $=id=>sh.getElementById(id),box=$('box'),feed=$('feed'),input=$('q');
 const labels={cx:'Codex',agy:'Antigravity'};
@@ -446,21 +457,37 @@ async function choose(file){
  }catch(e){notice=e.message;scope()}
 }
 
-// Normalise coordinates against available space. A left-aligned bubble opens on
-// the left as well, even when the browser is resized between sessions.
+// Keep the position relative to the available space. Save the preferred size in
+// CSS pixels so a smaller viewport can temporarily constrain it without loss.
 const head=sh.querySelector('header'),bubble=$('bubble');
+const margin=8,minPanelWidth=288,minPanelHeight=300;
 function trusted(e){return demo||e.isTrusted}
 let position=null,drag=null,ignoreTap=false;
+function fitQuestion(){
+ input.style.height='auto';
+ input.style.height=Math.min(106,Math.max(30,input.scrollHeight))+'px'
+}
 function available(){
  const r=box.getBoundingClientRect();
- return {x:Math.max(0,innerWidth-r.width-16),y:Math.max(0,innerHeight-r.height-16)}
+ return {x:Math.max(0,root.clientWidth-r.width-2*margin),y:Math.max(0,root.clientHeight-r.height-2*margin)}
 }
-function place(){
- if(!position)return;
- const space=available();
- box.style.left=(8+Math.round(position.x*space.x))+'px';
- box.style.top=(8+Math.round(position.y*space.y))+'px';
+function place(space=available()){
+ if(!position){
+  box.style.right=Math.min(22,space.x+margin)+'px';
+  box.style.bottom=Math.min(24,space.y+margin)+'px';
+  return
+ }
+ box.style.left=(margin+Math.round(position.x*space.x))+'px';
+ box.style.top=(margin+Math.round(position.y*space.y))+'px';
  box.style.right=box.style.bottom='auto'
+}
+function sizePanel(width,height){
+ if(Number.isFinite(width)&&width>=minPanelWidth){
+  position.width=width;box.style.setProperty('--panel-width',width+'px')
+ }
+ if(Number.isFinite(height)&&height>=minPanelHeight){
+  position.height=height;box.style.setProperty('--panel-height',height+'px')
+ }
 }
 function remember(){
  if(!position)return;
@@ -474,12 +501,13 @@ function remember(){
   const last=store?(await store.get('floatPosition')).floatPosition:
       demo?JSON.parse(localStorage.getItem('paperEdgePosition')):null;
   if(!drag&&!position&&last&&[last.x,last.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1)){
-    position=last;place()
+    position={x:last.x,y:last.y};
+    sizePanel(last.width,last.height);place()
   }
  }catch{}
 })();
 function toggle(){
- hideMath();
+ finishDrag();hideMath();
  const mini=box.classList.toggle('mini');place();
  if(!mini){
    if(config.hidden&&recordsPane.hidden){input.focus({preventScroll:true});feed.scrollTop=feed.scrollHeight}
@@ -495,35 +523,66 @@ bubble.onclick=e=>{
 function move(e){
  if(!drag||drag.id!==e.pointerId)return;
  const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
- if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+ const {rect,edge}=drag;
+ if(!drag.moved&&Math.hypot(dx,dy)<(edge?1:4))return;
  drag.moved=true;box.classList.add('moving');
- const space=available(),frac=(x,size)=>size?Math.min(1,Math.max(0,(x-8)/size)):0;
- position={x:frac(drag.left+dx,space.x),y:frac(drag.top+dy,space.y)};
- place();e.preventDefault();e.stopPropagation()
+ if(!position)position={x:1,y:1};
+ let left=rect.left,top=rect.top;
+ if(edge){
+  // The opposite edge stays fixed. A one-axis drag preserves the other
+  // dimension even when that dimension is constrained by the viewport.
+  let width,height;
+  if(edge.includes('w')){
+   width=Math.min(rect.right-margin,Math.max(minPanelWidth,rect.width-dx));
+   left=rect.right-width
+  }
+  if(edge.includes('e'))width=Math.min(root.clientWidth-margin-left,Math.max(minPanelWidth,rect.width+dx));
+  if(edge.includes('n')){
+   height=Math.min(rect.bottom-margin,Math.max(minPanelHeight,rect.height-dy));
+   top=rect.bottom-height
+  }
+  if(edge.includes('s'))height=Math.min(root.clientHeight-margin-top,Math.max(minPanelHeight,rect.height+dy));
+  sizePanel(width,height)
+ }else{left+=dx;top+=dy}
+ const space=available(),frac=(v,span)=>Math.min(1,Math.max(0,(v-margin)/span));
+ if(space.x)position.x=frac(left,space.x);
+ if(space.y)position.y=frac(top,space.y);
+ place(space);e.preventDefault();e.stopPropagation()
 }
-function endMove(e){
- if(!drag||e.pointerId!==drag.id)return;
+function finishDrag(e){
+ if(!drag||(e?.pointerId!=null&&e.pointerId!==drag.id))return;
  const d=drag;drag=null;box.classList.remove('moving');
  if(d.moved){ignoreTap=d.handle===bubble;remember()}
  if(d.handle.hasPointerCapture(d.id))d.handle.releasePointerCapture(d.id);
  window.removeEventListener('pointermove',move,true);
- window.removeEventListener('pointerup',endMove,true);
- window.removeEventListener('pointercancel',endMove,true)
+ window.removeEventListener('pointerup',finishDrag,true);
+ window.removeEventListener('pointercancel',finishDrag,true);
+ window.removeEventListener('blur',finishDrag)
 }
-for(const handle of [head,bubble]){
+function bindDrag(handle,edge=''){
  handle.addEventListener('pointerdown',e=>{
   if(!trusted(e)||drag||e.button!==0||e.isPrimary===false||(handle===head&&e.target.closest('button')))return;
-  const rect=box.getBoundingClientRect();ignoreTap=false;
-  drag={id:e.pointerId,px:e.clientX,py:e.clientY,left:rect.left,top:rect.top,handle,moved:false};
+  ignoreTap=false;
+  drag={id:e.pointerId,px:e.clientX,py:e.clientY,rect:box.getBoundingClientRect(),edge,handle,moved:false};
+  if(edge)e.preventDefault();
   try{handle.setPointerCapture(e.pointerId)}catch{}
   window.addEventListener('pointermove',move,true);
-  window.addEventListener('pointerup',endMove,true);
-  window.addEventListener('pointercancel',endMove,true);
+  window.addEventListener('pointerup',finishDrag,true);
+  window.addEventListener('pointercancel',finishDrag,true);
+  window.addEventListener('blur',finishDrag);
   e.stopPropagation()
  });
- handle.addEventListener('lostpointercapture',endMove);
+ handle.addEventListener('lostpointercapture',finishDrag);
 }
-addEventListener('resize',place);
+bindDrag(head);bindDrag(bubble);
+for(const edge of ['n','s','w','e','nw','sw','ne','se']){
+ const handle=el(box,'div','resize '+edge);
+ handle.setAttribute('aria-hidden','true');bindDrag(handle,edge)
+}
+new ResizeObserver(()=>{
+ if(!box.classList.contains('mini')&&input.value)fitQuestion()
+}).observe(box);
+addEventListener('resize',()=>{finishDrag();place()});
 
 // Do not interpret generated HTML or execute TeX. Only a completed block has a copy button.
 function snippetName(code,lang,title){
@@ -1049,7 +1108,7 @@ function refresh(){
  const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
  $('route').title=n>1?'两位分别回答，再互看首轮意见，各回应一次。完整讨论共 4 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
  $('send').disabled=busy||!n||!input.value.trim();
- input.style.height='auto';input.style.height=Math.min(106,Math.max(30,input.scrollHeight))+'px';
+ fitQuestion();
  for(const c of sh.querySelectorAll('input'))c.disabled=busy||!ready[c.value]
 }
 function renderTeam(){

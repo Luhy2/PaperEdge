@@ -12,7 +12,7 @@ Run from the repository root. The commands below do not submit prompts to real m
 | `.venv/bin/python tests/local.py` | Synthetic PDF, CLI construction, stream filtering, timeout and native framing |
 | `.venv/bin/python tests/browser.py` | Math hover, grouped history, clearing and disabling saves in Chrome and Edge on macOS, including a narrow viewport |
 | `.venv/bin/python tests/rounds.py` | Simulated selection, independent answers, exchange, settings, failure and cancellation in macOS Chrome |
-| `node tests/drag.mjs "Google Chrome"` | Pointer movement, collapse, reopening, position restore and mocked clipboard, Node 22+ on macOS |
+| `node tests/drag.mjs "Google Chrome"` | All eight resize handles, viewport bounds, text wrapping, drag, collapse, size and position restore, legacy settings and mocked clipboard, Node 22+ on macOS |
 | `node tests/drag.mjs "Microsoft Edge"` | Same checks on macOS Edge |
 | `.venv/bin/python tests/tex.py` | Compile example snippets with an existing offline Tectonic cache |
 

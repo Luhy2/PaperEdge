@@ -20,7 +20,7 @@ PaperEdge has no hosted backend, usage analytics or built-in account. The local 
 
 Attachments, file handles and separately supplied selections are not stored as history. Pasted question text and any material quoted in a reply **are** stored. Formula previews run locally and make no separate network requests. The offline demo keeps its discussions only in memory.
 
-**To remove local records**, use the clock menu and confirm deletion of a conversation or of all project history. Turning off automatic saving prevents new records but does not erase existing ones. Close or refresh other tabs with this project to remove their in-memory state. These controls do not remove logs kept by a client or service. The browser also stores preferences, model catalog and panel position locally.
+**To remove local records**, use the clock menu and confirm deletion of a conversation or of all project history. Turning off automatic saving prevents new records but does not erase existing ones. Close or refresh other tabs with this project to remove their in-memory state. These controls do not remove logs kept by a client or service. The browser also stores preferences, the model catalog, and the panel’s size and position locally.
 
 Installation stores CLI paths in the private local configuration directory and registers an origin-restricted browser native host. A public extension key stabilizes the unpacked extension ID. It is not an account secret.
 
