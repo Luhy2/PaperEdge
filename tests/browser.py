@@ -10,7 +10,7 @@ try{
  const sh=document.querySelector('#paper-demo').shadowRoot;
  const f=id=>sh.getElementById(id), all=k=>Array.from(sh.querySelectorAll(k)),check=(b,m)=>{if(!b)throw Error(m)};
  const put=q=>{f('q').value=q;f('q').dispatchEvent(new Event('input'))};
- await wait(650);
+ await wait(740);
  check(all('.msg').length===4,'two rounds');
  check(all('.divider').map(e=>e.textContent).join()=='独立意见,交叉讨论','order');
  check(f('feed').scrollWidth<=f('feed').clientWidth+1,'width');
@@ -30,6 +30,24 @@ try{
  check(all('.msg').length===6&&f('scope').textContent.includes('只有'),'unavailable image');
  f('fold').click();check(f('box').classList.contains('mini'),'minimize');
  f('bubble').click();check(!f('box').classList.contains('mini'),'expand');
+ put('公式预览');f('send').click();await wait(340);
+ const target=all('#feed .mathSrc').at(-1);check(target,'inline formula');
+ target.dispatchEvent(new Event('pointerenter'));
+ check(!!sh.querySelector('.mathFloat math')&&!f('formula-preview').hidden,'local math renderer');
+ target.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,composed:true}));
+ check(f('formula-preview').hidden,'dismiss');
+ f('pastBtn').click();await wait(25);
+ check(!f('journal').hidden&&all('.record').length===1,'grouped history');
+ f('fresh').click();await wait(20);
+ check(all('.msg').length===0,'new discussion');
+ f('pastBtn').click();await wait(25);all('.record .load')[0].click();await wait(25);
+ check(all('.msg').length===7&&all('.mathSrc').length>0,'restored math and replies');
+ f('pastBtn').click();await wait(20);
+ f('clearAll').click();f('clearAll').click();await wait(20);
+ check(all('.record').length===0,'clear history');
+ f('remember').click();await wait(20);f('closePast').click();await wait(20);
+ put('unsaved');f('send').click();await wait(340);f('pastBtn').click();await wait(30);
+ check(all('.record').length===0,'private mode');
  document.title='PASS '+window.innerWidth;
 }catch(e){document.title='FAIL '+e.message}
 })();

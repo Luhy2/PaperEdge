@@ -8,7 +8,7 @@ snippets=(ROOT/'snippets.js').read_text()
 source=js[js.index('function fake('):js.index('async function stage(')]
 program=source+'\n'+snippets+r"""
 const assert=require('node:assert/strict');
-const row={replaceChildren(){}},pieces=[];
+const row={replaceChildren(){}},pieces=[];function formatProse(){}
 function el(p,tag,cls,text){return {setAttribute(){}}}
 snippet=(row,code,lang,title)=>pieces.push(code);
 const latex=String.raw`\begin{align}

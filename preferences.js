@@ -74,6 +74,7 @@ async function updateCatalog(){
  finally{fetching=false;$('refetch').disabled=false}
 }
 async function showSettings(show){
+ hideMath();if(!recordsPane.hidden)await journal(false);
  await loaded;
  config.hidden=!show;
  $('gear').setAttribute('aria-expanded',String(show));

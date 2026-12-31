@@ -31,9 +31,10 @@ function remember(){
  }catch{}
 })();
 function toggle(){
+ hideMath();
  const mini=box.classList.toggle('mini');place();
  if(!mini){
-   if(config.hidden){input.focus({preventScroll:true});feed.scrollTop=feed.scrollHeight}
+   if(config.hidden&&recordsPane.hidden){input.focus({preventScroll:true});feed.scrollTop=feed.scrollHeight}
    if(!demo&&!busy)connect()
  }
 }

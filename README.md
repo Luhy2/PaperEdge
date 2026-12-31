@@ -1,12 +1,22 @@
-# PaperEdge · 纸边
+<p align="center"><img src="extension/icons/128.png" width="64" alt="PaperEdge folded page and speech bubble"></p>
+
+<h1 align="center">PaperEdge · 纸边</h1>
 
 A floating LaTeX review panel for Overleaf project pages. Ask one CLI agent or compare two independent reviews, then copy only the edits you want.
 
 [中文使用说明](docs/zh.md) · [Privacy and permissions](PRIVACY.md) · [License](LICENSE)
 
-![Offline demonstration of a movable panel with a LaTeX suggestion and a copy button](docs/preview.png)
+![PaperEdge showing the peak of a Gaussian density as a typeset hover preview and a copyable English caption](docs/preview.png)
+
+*Actual extension and Codex reply in an isolated Chrome for Testing profile, beside a typeset sample PDF. The test page stands in for the editor. No private manuscript is shown.*
 
 **Try it offline.** Download and open `index.html`. It uses an illustrative manuscript and scripted responses. No sign-in, model call or installation is needed for the demo.
+
+## New in 0.5
+
+- **Preview math in replies.** Hover over a highlighted expression or tab to it. Press Escape to close. Inline and display math use local KaTeX and browser MathML. Copy buttons preserve the original TeX. Custom macros and unsupported commands may show only the source.
+- **Continue a discussion.** The clock opens history for this project. Start a new thread, reopen an earlier one, delete a thread, clear the project or switch off local saving. Up to 50 questions and their responses are saved per project in this browser by default. See [what is stored](PRIVACY.md) before discussing private material.
+- **Updating an unpacked installation.** Keep the same extension directory and ID. Reload PaperEdge in the extensions manager, then refresh the project tab. Earlier versions did not store discussions, so history begins on upgrade.
 
 ## What it does
 
@@ -44,7 +54,7 @@ A local TeX attachment works best with a synchronized local file. A matching sel
 
 PDF support assumes a selectable caption below the figure, with a prefix such as `Fig. 3:` or `Figure 3.`. It is a best-effort crop, not object recognition. It may include surrounding text. Multi-column layouts, scanned or rotated pages, duplicate numbers and unusual captions may require a pasted screenshot. Limits are 22 MB and 300 pages per PDF, 2 MB per TeX file and 5 MB per pasted image. Ask about one figure at a time.
 
-The initial preview was checked with offline Chrome/Edge interaction tests, synthetic project routing, isolated native registration, local PDFs and mocked agent transports. **An authenticated Overleaf Cloud session has not been tested.** Browser and client updates can change behavior. This is an independent project, without affiliation with Overleaf, OpenAI or Google.
+The preview has been checked with offline Chrome and Edge interaction tests, simulated project routing, local PDFs and native registration. The loaded extension also received a live Codex reply on an isolated test page. **An authenticated Overleaf Cloud session has not been tested.** Browser and client updates can change behavior. This is an independent project, without affiliation with Overleaf, OpenAI or Google.
 
 ## Development
 
@@ -52,6 +62,7 @@ The repository contains the unpacked extension and a standalone demo. Edit the s
 
 ```sh
 node tests/sites.mjs
+node tests/history.mjs
 node tests/caption.mjs
 .venv/bin/python tests/installation.py
 .venv/bin/python tests/local.py
@@ -63,4 +74,4 @@ Additional tests on macOS with Chrome, Edge, Node 22+ and a populated offline Te
 
 Source available under [MIT + NO CLAUDE, MITNC-1.0](LICENSE), identified as `LicenseRef-MITNC-1.0`. This license contains an exclusion and is distinct from standard MIT. See the [versioned license source](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE).
 
-PDF support uses [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) and [Pillow](https://github.com/python-pillow/Pillow). Dependencies and separately installed clients retain their own licenses and terms. No third-party runtime binaries are bundled.
+PDF support uses [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) and [Pillow](https://github.com/python-pillow/Pillow). Dependencies and separately installed clients retain their own licenses and terms. The client executables and PDF binaries are installed separately. Math previews bundle [KaTeX](https://katex.org/) 0.19.6 from the npm package (dist/katex.min.js), under its [MIT license](extension/vendor/KaTeX-LICENSE.txt).

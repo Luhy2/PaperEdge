@@ -18,7 +18,13 @@ function snippet(row,code,lang,title){
  cp.type='button';cp.title='只复制这一段，不修改原稿';
  cp.setAttribute('aria-label','复制'+name);cp.setAttribute('aria-live','polite');
  const pre=el(card,'pre');
- el(pre,'code','',code);
+ const content=el(pre,'code');
+ const env=code.trim().match(/^\\begin\{(equation\*?|align\*?|gather\*?)\}([\s\S]+)\\end\{\1\}$/);
+ if(env){
+  const inner=env[2].replace(/\\label\{[^{}]+\}/g,'').trim();
+  const mode=env[1].startsWith('align')?'aligned':env[1].startsWith('gather')?'gathered':'';
+  mathTarget(content,code,mode?'\\begin{'+mode+'}'+inner+'\\end{'+mode+'}':inner)
+ }else formatProse(content,code,0,true);
  let reset;
  cp.onclick=async e=>{
   if(!trusted(e))return;
@@ -43,7 +49,7 @@ function renderReply(row,raw){
  row.replaceChildren();
  let text=[],block=null;
  const flush=()=>{
-   const prose=text.join('\n').trim();if(prose)el(row,'div','prose',prose);
+   const prose=text.join('\n').trim();if(prose)formatProse(el(row,'div','prose'),prose);
    text=[]
  };
  for(const line of lines){

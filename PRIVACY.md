@@ -13,7 +13,13 @@ PaperEdge has no hosted backend, usage analytics or built-in account. The local 
 | Use two agents | Each receives its own first reply and the other agent's first reply during the exchange. Both providers may retain those inputs. |
 | Refresh models | Reads a local Codex model catalog and invokes the official Antigravity model list if configured. Client services may be contacted. |
 
-Selections, attachments and discussion history live in tab memory. Reloading clears panel state. The browser stores preferences, model catalog and panel position locally. Installation stores CLI paths in the private local configuration directory and registers an origin-restricted browser native host. A public extension key stabilizes the unpacked extension ID. It is not an account secret.
+**Starting with version 0.5, history is saved locally by default.** The clock menu controls saving separately for each project. Up to 50 completed questions per project are kept in the extension's local browser storage, with their replies, model labels, timings, time stamps, grouping and status. The key includes the project origin and path, without query parameters. The most recent saved thread reopens when you open the panel. Follow-up questions in that thread include the limited context described above. Choose a new conversation for a fresh context.
+
+Attachments, file handles and separately supplied selections are not stored as history. Pasted question text and any material quoted in a reply **are** stored. Formula previews run locally and make no separate network requests. The offline demo keeps its discussions only in memory.
+
+**To remove local records**, use the clock menu and confirm deletion of a conversation or of all project history. Turning off automatic saving prevents new records but does not erase existing ones. Close or refresh other tabs with this project to remove their in-memory state. These controls do not remove logs kept by a client or service. The browser also stores preferences, model catalog and panel position locally.
+
+Installation stores CLI paths in the private local configuration directory and registers an origin-restricted browser native host. A public extension key stabilizes the unpacked extension ID. It is not an account secret.
 
 Only click Send when you have permission to disclose the material. Review the visible preview. Treat AI suggestions as untrusted text and inspect LaTeX before compiling it. Do not post real project links, logs containing prompts, credentials or paper drafts in public issues.
 

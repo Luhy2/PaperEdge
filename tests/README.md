@@ -5,10 +5,11 @@ Run from the repository root. The commands below do not submit prompts to real m
 | Command | Coverage |
 | --- | --- |
 | `node tests/sites.mjs` | Project routes, rejection of unrelated sites and context menu delivery |
+| `node tests/history.mjs` | Retention, isolation by project, restoring history and stopping future saves |
 | `node tests/caption.mjs` | Matching one local figure environment and rejecting ambiguity |
 | `.venv/bin/python tests/installation.py` | Native host registration, execution and removal in a temporary home |
 | `.venv/bin/python tests/local.py` | Synthetic PDF, CLI construction, stream filtering, timeout and native framing |
-| `.venv/bin/python tests/browser.py` | Demo in macOS Chrome and Edge, including a narrow viewport |
+| `.venv/bin/python tests/browser.py` | Math hover, grouped history, clearing and disabling saves in Chrome and Edge on macOS, including a narrow viewport |
 | `.venv/bin/python tests/rounds.py` | Simulated selection, independent answers, exchange, settings, failure and cancellation in macOS Chrome |
 | `node tests/drag.mjs "Google Chrome"` | Pointer movement, collapse, reopening, position restore and mocked clipboard, Node 22+ on macOS |
 | `node tests/drag.mjs "Microsoft Edge"` | Same checks on macOS Edge |

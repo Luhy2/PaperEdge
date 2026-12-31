@@ -9,10 +9,10 @@ function ensureProject(){
 }
 const root=document.createElement('div');
 const sh=root.attachShadow({mode:demo?'open':'closed'});
-sh.innerHTML=`<style>/*STYLE*/</style>
+sh.innerHTML=`<style>/*STYLE*//*ACCENT*/</style>
 <section id="box" aria-label="论文讨论" class="mini">
-<button id="bubble" title="点击打开，按住拖动" class="row"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h14v11H9l-5 4v-4H3z" stroke-linejoin="round"/><path d="M7 7h6m-6 3h4"/></svg>讨论</button>
-<header class="row" title="按住标题栏拖动浮窗"><svg class="grip" width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.25"/><circle cx="9" cy="4" r="1.25"/><circle cx="3" cy="9" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="3" cy="14" r="1.25"/><circle cx="9" cy="14" r="1.25"/></svg><strong>讨论</strong><span id="mark" hidden>预设演示</span><span id="route"></span><button hidden id="stop" title="停止当前回答">停止</button><button id="gear" title="模型与设置" aria-label="模型与设置" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button><button id="fold" aria-label="收起" title="收起">−</button></header><!--SETTINGS-->
+<button id="bubble" title="点击打开，按住拖动" class="row"><img alt="" src="data:image/png;base64,PAPER_ICON_DATA">讨论</button>
+<header class="row" title="按住标题栏拖动浮窗"><svg class="grip" width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.25"/><circle cx="9" cy="4" r="1.25"/><circle cx="3" cy="9" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="3" cy="14" r="1.25"/><circle cx="9" cy="14" r="1.25"/></svg><img class="brand" alt="" src="data:image/png;base64,PAPER_ICON_DATA"><strong>纸边</strong><span id="mark" hidden>预设演示</span><span id="route"></span><button hidden id="stop" title="停止当前回答">停止</button><button id="pastBtn" title="项目历史与新对话" aria-label="历史记录" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7.2M3 5v6h6M12 7v5l3 2"/></svg></button><button id="gear" title="模型与设置" aria-label="模型与设置" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button><button id="fold" aria-label="收起" title="收起">−</button></header><!--SETTINGS--><!--HISTORY-->
 <div id="feed" role="log" aria-live="polite"></div>
 <div id="bottom"><div id="people"></div><div id="scope"></div>
 <div id="composer"><button id="attach" type="button" aria-label="附加本地 TeX 或 PDF" title="选择本地 .tex 或 .pdf 文件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="右键传入选文，或粘贴问题…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
@@ -32,6 +32,8 @@ const askHost=async msg=>{
 /*ATTACHMENTS*/
 /*FLOATING*/
 /*SNIPPETS*/
+/*MATH*/
+/*RECORDS*/
 if(!demo)chrome.runtime.onMessage.addListener(m=>{
  if(paperProject(location.href)!==project)return;
  if(m.toggle)toggle();
@@ -42,7 +44,7 @@ if(!demo)chrome.runtime.onMessage.addListener(m=>{
 });
 const team=()=>[...sh.querySelectorAll('input:checked')].map(c=>c.value);
 function refresh(){
- $('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
+ $('pastBtn').disabled=busy;$('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
  const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
  $('send').disabled=busy||!n||!input.value.trim();
  input.style.height='auto';input.style.height=Math.min(106,Math.max(30,input.scrollHeight))+'px';
@@ -61,7 +63,7 @@ function renderTeam(){
  refresh()
 }
 async function connect(){
- await loaded;
+ await loaded;await initHistory();
  try{ready=await askHost({op:'check'});notice='';if(!Object.values(ready).some(Boolean))notice='未找到可用的本机 Agent'}
  catch(e){ready={};notice=e.message}
  renderTeam();scope();readScope()
@@ -91,7 +93,7 @@ function scope(){
  if(num<0){s.textContent='一次讨论一张图，请保留一个图号';return}
  if(!num){
   if(!demo&&preview?.text)details(s,preview.kind+' · '+preview.text.replace(/\s+/g,' ').slice(0,23)+'…',preview.text);
-  if(!demo&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='仅向勾选的服务发送。可右键传入选文或点 ＋ 选文件。';
+  if(!demo&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='仅向勾选的服务发送。可右键传入选文或点 ＋ 选文件。';
   if(!demo)attachmentControls(s);
   return
  }
@@ -161,6 +163,7 @@ function fake(id,q,peers){
   \label{fig:profiles}
 \end{figure}`)+'\n在正文中引用这张图。\n'+block('正文引用',ref):'建议在正文中先说明比较对象。\n'+block('正文引用',ref)
  }
+ if(/悬停|预览|hover/i.test(q))return String.raw`**方差** 的一种写法是 $\sigma^2=\frac{1}{N}\sum_{i=1}^{N}(x_i-\bar{x})^2$。将鼠标移到公式上即可预览。`;
  if(/公式|equation|eqref/i.test(q)){
   if(cross)return '使用同一标签，避免手写公式编号。';
   return id==='cx'?'定义误差，并在正文引用。\n'+block('公式',String.raw`\begin{equation}
@@ -171,7 +174,7 @@ function fake(id,q,peers){
  if(cross)return id==='cx'?'同意分开讨论模型间差异与实验误差。':'建议保留四个测站的限定。';
  return id==='cx'?'这里能支持模型之间的一致性。建议替换选中的句子。\n'+block('正文替换','The reduced model closely follows the reference model at the four stations examined.'):'可单独交代实验验证。\n'+block('正文补充','We assess agreement with the measurements separately.')
 }
-async function stage(ids,ctx,prev={}){
+async function stage(ids,ctx,turn,prev={}){
  const cross=Object.keys(prev).length>0;
  $('route').textContent=cross?'交叉讨论中…':ids.length>1?'独立思考中…':'回答中…';
  if(ids.length>1)el(feed,'div','divider',cross?'交叉讨论':'独立意见');
@@ -180,6 +183,7 @@ async function stage(ids,ctx,prev={}){
  await Promise.all(ids.map(async id=>{
   const peers=Object.fromEntries(Object.entries(prev).filter(([k])=>k!==id));
   const ownHistory=history.filter(h=>h.answers[id]).slice(-2).map(h=>({question:h.q,answer:h.answers[id].slice(0,1600)}));
+  const step={id,cross,text:'',meta:'',failed:false};turn.steps.push(step);
   const {row,badge}=answer(id),start=Date.now(),title=modelTitle(id);follow();
   let partial='';
   function setTime(){badge.textContent=title+' · '+Math.floor((Date.now()-start)/1000)+' 秒'}
@@ -192,15 +196,15 @@ async function stage(ids,ctx,prev={}){
    ensureProject();const request={op:'review',project,id,...ctx,options:settingFor(id),history:ownHistory,own:prev[id]||'',peers};
    const result=demo?(await new Promise(r=>setTimeout(()=>r({text:fake(id,ctx.q,peers)}),300))):await runReview(request,paint);
    if(!result.text)throw Error('未收到答复');
-   out[id]=result.text;renderReply(row,result.text)
+   out[id]=step.text=result.text;renderReply(row,result.text)
    }catch(e){
-   row.classList.add('warn');row.textContent=(partial?partial+'\n（未完成）':'')+e.message
-  }finally{clearInterval(ticker);setTime()}
+   step.failed=true;row.classList.add('warn');step.text=row.textContent=(partial?partial+'\n（未完成）':'')+e.message
+  }finally{clearInterval(ticker);setTime();step.meta=badge.textContent}
   if(feed.scrollHeight-feed.scrollTop-feed.clientHeight<row.offsetHeight+65)follow()
  }));return out
 }
 async function send(e){
- if(!trusted(e)||$('send').disabled||!config.hidden)return;
+ if(!trusted(e)||$('send').disabled||!config.hidden||!recordsPane.hidden)return;
  busy=true;input.readOnly=true;refresh();
  try{
   const q=input.value.trim(),ids=team(),num=pendingImage?0:figNum();
@@ -231,16 +235,17 @@ async function send(e){
   const title=img?(num?'Fig. '+num+' · '+source+(figureSource?' · 含插图源码':''):'粘贴图片'):(context?snap.kind+' · '+context.length+' 字符':'仅问题和对话');
   ensureProject();const ctx={q,context,caption,image:img||'',selection};
   preview=null;
-  el(feed,'div','user',q);details(feed,(missing?'未读到图片 · ':'')+title,
+  el(feed,'div','user',q);if(context||caption||img||missing)details(feed,(missing?'未读到图片 · ':'')+title,
    [selection&&figureSource&&!figureSource.includes(selection)?selection:'',context,caption].filter(Boolean).join('\n'),img);
   selected='';changed='';pendingImage=null;figRequest=null;notice='';input.value='';scope();refresh();follow();
-  const first=await stage(ids,ctx);
+  const turn={key:recordPrefix+crypto.randomUUID(),thread,at:Date.now(),q,group:ids.length>1,steps:[]};
+  const first=await stage(ids,ctx,turn);
 
   if(ids.length>1){
-   if(ids.every(k=>first[k]))await stage(ids,ctx,first);
-   else el(feed,'small','warn','独立意见未收齐，已跳过交叉讨论。')
+   if(ids.every(k=>first[k]))await stage(ids,ctx,turn,first);
+   else {turn.skipped=true;el(feed,'small','warn','独立意见未收齐，已跳过交叉讨论。')}
   }
-  history.push({q,answers:first});history=history.slice(-6)
+  await saveTurn(turn)
  }catch(err){notice=err.message;scope()}
  finally{busy=false;input.readOnly=false;refresh();if(!box.classList.contains('mini')&&sh.activeElement)input.focus({preventScroll:true})}
 }
