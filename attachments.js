@@ -53,14 +53,3 @@ async function choose(file){
   preview=null;queueFigure(true);await readScope()
  }catch(e){notice=e.message;scope()}
 }
-$('attach').onclick=async e=>{
- if(!trusted(e)||busy)return;
- if(window.showOpenFilePicker){
-  try{
-    const [file]=await window.showOpenFilePicker({multiple:false,types:[
-      {description:'LaTeX / PDF',accept:{'text/plain':['.tex'],'application/pdf':['.pdf']}}]});
-    await choose(file);return
-  }catch(err){if(err.name==='AbortError')return}
- }
- const f=document.createElement('input');f.type='file';f.accept='.tex,.pdf';f.onchange=()=>choose(f.files[0]);f.click()
-};

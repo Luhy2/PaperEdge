@@ -6,6 +6,7 @@ js=js.replace('/*PREFERENCES*/',(base/'preferences.js').read_text()).replace('<!
 for part in ('math','records','floating','snippets','match','attachments','sites'):
     js=js.replace('/*'+part.upper()+'*/',((base/'extension' if part=='sites' else base)/(part+'.js')).read_text())
 logo=base64.b64encode((base/'extension/icons/48.png').read_bytes()).decode()
+js=js.replace('/*MATERIALS*/',(base/'materials.js').read_text()).replace('<!--MATERIALS-->',(base/'materials.html').read_text()).replace('/*EXTRACSS*/',(base/'extension/materials.css').read_text())
 js=js.replace('/*ACCENT*/',(base/'extension/accent.css').read_text()).replace('<!--HISTORY-->',(base/'history.html').read_text()).replace('PAPER_ICON_DATA',logo)
 (base/'extension/panel.js').write_text(js)
 vendor=(base/'extension/vendor/katex.min.js').read_text()

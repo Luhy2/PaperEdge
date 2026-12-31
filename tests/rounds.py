@@ -10,6 +10,9 @@ html="""<title>Pending</title><div>Simulated editor</div>
 const requests=[];let fail=false,listener;
 const chrome={runtime:{id:'test',getManifest:()=>({content_scripts:[{matches:[location.origin+location.pathname+'*']}]}),onMessage:{addListener:f=>{listener=f}},sendMessage:async m=>{
  if(m.op==='check')return {cx:true,agy:true};
+ if(m.op==='paper'){
+   const file=m.files[0];return {main:file.name,roots:[file.name],used:[file.name],text:file.text,length:file.text.length,warnings:[]}
+ }
 
  if(m.op==='models')return {cx:[{name:'Test 1',model:'test-1',default:'medium',choices:{medium:'test-1',high:'test-1'}}],
  agy:[{name:'Test 2',model:'test-2',default:'low',choices:{high:'test-2-high',low:'test-2-low'}}]};
@@ -55,6 +58,30 @@ const pause=t=>new Promise(r=>setTimeout(r,t));
  verify(saved.options.timeout===300&&saved.options.lang==='en'&&saved.options.length==='long','storage');
  choose('edited');sh.querySelectorAll('input')[1].click();submit();await pause(240);
  verify(requests.length===11&&requests.slice(7).every(m=>m.options.effort==='high'&&m.options.model===(m.id==='cx'?'test-1':'test-2-high')&&m.context==='edited'),'options for both rounds');
+ const before=requests.length;
+ let localText='MANUSCRIPT-ONLY-001';
+ const makeFile=(arr,name)=>({name,size:arr[0].length,arrayBuffer:async()=>new TextEncoder().encode(arr[0]).buffer});
+ const f={name:'main.tex',getFile:async()=>makeFile([localText],'main.tex')};
+ window.showOpenFilePicker=async()=>[f];
+ $('fullButton').click();$('filePaper').click();await pause(45);
+ verify($('assembly').textContent.includes('MANUSCRIPT-ONLY-001'),'paper preview');
+ $('assembly').querySelector('.primary').click();await pause(30);
+ verify($('fullButton').classList.contains('linked'),'linked');
+ window.showOpenFilePicker=async()=>[makeFile(['PRIVATE-ONE'],'notes.txt'),makeFile(['PRIVATE-TWO'],'notes2.md')];
+ $('attach').click();await pause(50);
+ verify($('files').querySelectorAll('.file').length===2,'attached docs '+$('materialError').textContent+' '+$('files').textContent);
+ $('files').querySelector('button').click();$('doneMat').click();await pause(40);
+ verify($('chips').textContent.includes('notes2.md'),'removed one');
+ submit();await pause(235);
+ verify(requests.length===before+4&&requests.slice(-4).every(m=>m.manuscript.text===localText&&m.attachments.length===1&&m.attachments[0].text==='PRIVATE-TWO'),'same materials for four calls');
+ verify(!JSON.stringify(saved).includes('PRIVATE-')&&!JSON.stringify(saved).includes('MANUSCRIPT-ONLY-'),'no attachment history');
+ localText='MANUSCRIPT-ONLY-002';
+ submit();await pause(50);
+ verify(requests.length===before+4&&$('scope').textContent.includes('更新'),'pause after revision');
+ submit();await pause(240);
+ verify(requests.length===before+8&&requests.slice(-4).every(m=>m.manuscript.text===localText&&m.attachments.length===0),'revision and one-time attachment');
+ $('fullButton').click();$('assembly').querySelectorAll('button')[2].click();$('doneMat').click();await pause(30);
+ verify(!$('fullButton').classList.contains('linked'),'unlink');
  chrome.runtime.connect=()=>{
    let recv;return {onMessage:{addListener:f=>recv=f},onDisconnect:{addListener:f=>{}},postMessage:()=>recv({delta:'streamOK'}),disconnect:()=>{}}
  };
@@ -66,7 +93,7 @@ const pause=t=>new Promise(r=>setTimeout(r,t));
 </script>"""
 with TemporaryDirectory() as td:
  p=Path(td)/'check.html';p.write_text(html)
- r=subprocess.run(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','--headless','--user-data-dir='+td+'/tmp','--disable-background-networking','--disable-sync','--no-first-run','--disable-extensions','--disable-gpu','--virtual-time-budget=1800','--dump-dom',p.as_uri()],capture_output=True,text=True,timeout=25)
+ r=subprocess.run(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','--headless','--user-data-dir='+td+'/tmp','--disable-background-networking','--disable-sync','--no-first-run','--disable-extensions','--disable-gpu','--virtual-time-budget=4000','--dump-dom',p.as_uri()],capture_output=True,text=True,timeout=25)
  title=r.stdout.split('<title>')[-1].split('</title>')[0]
- print(title[:160])
+ print(title[:180])
  assert title=='PASS'

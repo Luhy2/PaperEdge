@@ -1,0 +1,26 @@
+#peopleRow{display:flex;align-items:flex-start;gap:4px}
+#peopleRow #people{flex:1;min-width:0}
+#fullButton{font:500 12px/22px -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #cadfd6;color:#235948;border-radius:7px;padding:0 7px}
+#fullButton.linked{background:#185d4c;color:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:4px;max-height:54px;overflow:auto}
+#chips:not(:empty){margin-bottom:6px}
+#chips button{max-width:155px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;background:#edf3f0;padding:2px 7px;font-size:11.5px;border-radius:6px}
+#materials{position:absolute;inset:46px 0 0;display:flex;flex-direction:column;background:#fff;z-index:3;padding:12px 15px}
+#materials button{color:#185849;border-radius:7px;background:#f1f6f4;border:1px solid #dbe5e0;padding:4px 7px;line-height:18px;font-size:12px}
+#materials button:disabled,#fullButton:disabled{opacity:.45}
+#materials #doneMat{margin-left:auto}
+#materials button:hover{background:#e4efe9}
+#materials .primary{background:#185849;color:white}
+#materials .primary:hover{background:#13473a}
+#materialScroll{overflow:auto;overscroll-behavior:contain;padding:0 2px 12px}
+#materials b{display:block;font-size:13px;margin:12px 0 6px}
+#materials .row{flex-wrap:wrap;gap:5px;margin:4px 0}
+#materials select{max-width:100%;color:#1d4537;background:#fff;border:1px solid #bfd2c9;border-radius:6px;height:26px;margin-top:4px}
+#materials small{display:block;margin:7px 0;line-height:1.55}
+#materials summary{text-align:left;overflow-wrap:anywhere;color:#1a654e;margin:6px 0}
+#materials p{user-select:text;max-height:155px;line-height:1.45;color:#35463f}
+#materials .warn{font-size:12px;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#materialError:not(:empty){position:sticky;bottom:0;background:#fff6dc;padding:6px}
+#materials .file{border:1px solid #dce7df;border-radius:8px;padding:5px 8px;margin-top:6px}
+#materials .file strong{font-size:12px;color:#174b41;overflow-wrap:anywhere}
+#materials .file button{font-size:11px;padding:2px 5px}

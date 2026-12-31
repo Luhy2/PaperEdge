@@ -6,6 +6,7 @@ Run from the repository root. The commands below do not submit prompts to real m
 | --- | --- |
 | `node tests/sites.mjs` | Project routes, rejection of unrelated sites and context menu delivery |
 | `node tests/history.mjs` | Retention, isolation by project, restoring history and stopping future saves |
+| `.venv/bin/python tests/project.py` | Multi-file TeX, ZIP exclusions, native PDF and DOCX, paired payloads and simulated Git snapshot changes |
 | `node tests/caption.mjs` | Matching one local figure environment and rejecting ambiguity |
 | `.venv/bin/python tests/installation.py` | Native host registration, execution and removal in a temporary home |
 | `.venv/bin/python tests/local.py` | Synthetic PDF, CLI construction, stream filtering, timeout and native framing |

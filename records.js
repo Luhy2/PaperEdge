@@ -29,6 +29,7 @@ function setMemory(turns){
  })
 }
 function openThread(turns=[]){
+ if(restored&&newActivity)resetMaterials();
  hideMath();feed.replaceChildren();currentTurns=turns;
  thread=turns[0]?.thread||crypto.randomUUID();
  for(const turn of turns){

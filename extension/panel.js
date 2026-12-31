@@ -151,6 +151,32 @@ img{max-width:100%;border-radius:6px;display:block}
 .snippet .row{padding:3px 7px}
 .snippet pre,.snippet textarea{padding:7px 9px;line-height:1.5}
 .prose .break{display:block;height:6px}
+#peopleRow{display:flex;align-items:flex-start;gap:4px}
+#peopleRow #people{flex:1;min-width:0}
+#fullButton{font:500 12px/22px -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #cadfd6;color:#235948;border-radius:7px;padding:0 7px}
+#fullButton.linked{background:#185d4c;color:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:4px;max-height:54px;overflow:auto}
+#chips:not(:empty){margin-bottom:6px}
+#chips button{max-width:155px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;background:#edf3f0;padding:2px 7px;font-size:11.5px;border-radius:6px}
+#materials{position:absolute;inset:46px 0 0;display:flex;flex-direction:column;background:#fff;z-index:3;padding:12px 15px}
+#materials button{color:#185849;border-radius:7px;background:#f1f6f4;border:1px solid #dbe5e0;padding:4px 7px;line-height:18px;font-size:12px}
+#materials button:disabled,#fullButton:disabled{opacity:.45}
+#materials #doneMat{margin-left:auto}
+#materials button:hover{background:#e4efe9}
+#materials .primary{background:#185849;color:white}
+#materials .primary:hover{background:#13473a}
+#materialScroll{overflow:auto;overscroll-behavior:contain;padding:0 2px 12px}
+#materials b{display:block;font-size:13px;margin:12px 0 6px}
+#materials .row{flex-wrap:wrap;gap:5px;margin:4px 0}
+#materials select{max-width:100%;color:#1d4537;background:#fff;border:1px solid #bfd2c9;border-radius:6px;height:26px;margin-top:4px}
+#materials small{display:block;margin:7px 0;line-height:1.55}
+#materials summary{text-align:left;overflow-wrap:anywhere;color:#1a654e;margin:6px 0}
+#materials p{user-select:text;max-height:155px;line-height:1.45;color:#35463f}
+#materials .warn{font-size:12px;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#materialError:not(:empty){position:sticky;bottom:0;background:#fff6dc;padding:6px}
+#materials .file{border:1px solid #dce7df;border-radius:8px;padding:5px 8px;margin-top:6px}
+#materials .file strong{font-size:12px;color:#174b41;overflow-wrap:anywhere}
+#materials .file button{font-size:11px;padding:2px 5px}
 </style>
 <section id="box" aria-label="论文讨论" class="mini">
 <button id="bubble" title="点击打开，按住拖动" class="row"><img alt="" src="data:image/png;base64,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">讨论</button>
@@ -173,10 +199,25 @@ img{max-width:100%;border-radius:6px;display:block}
 <small>本机保留最近 50 条提问与答复。问题中粘贴的文字会保存，附图和单独附加的原文不保存。</small>
 <div class="row"><button id="remember">自动保存 · 开</button><button id="clearAll">清空本项目</button></div>
 </div>
+<section id="materials" hidden>
+ <div class="row"><strong>全文与附件</strong><button id="doneMat">返回</button></div>
+ <div id="materialScroll">
+  <b>全文 · 关联到当前对话</b>
+  <div id="sources" class="row"><button id="filePaper">项目 ZIP / TeX</button><button id="folderPaper">文件夹</button><button id="editorPaper" hidden>当前文件</button></div>
+  <div id="assembly"></div>
+  <small>只提取主文件和引用的 TeX 文字，不运行 LaTeX。开启后每次提问都发给勾选的服务，两轮用同一版。</small>
+  <details><summary>如何单向备份整个项目？</summary><small>如果账号提供 Git 集成，在电脑上打开 PaperEdge 文件夹里的 Backup.command（macOS），输入官方 Git 地址。可选定时备份，再用这里的“项目 ZIP”关联本地 latest.zip。无 Git 权限时可直接选择网页导出的源码 ZIP。备份不回写。</small></details>
+  <b>本次附件</b>
+  <div id="files"></div>
+  <div class="row"><button id="addMore">＋ 选附件</button><button id="linkPDF">按图号查 PDF</button><button id="watchTex" hidden>本地选段</button></div>
+  <small>PDF、Word 仅提取文字。图片请单独添加。附件会随本次讨论发送，之后自动移除。按图号查阅的 PDF 只用来定位截图。</small>
+  <div id="materialError" class="warn" role="status"></div>
+ </div>
+</section>
 
 <div id="feed" role="log" aria-live="polite"></div>
-<div id="bottom"><div id="people"></div><div id="scope"></div>
-<div id="composer"><button id="attach" type="button" aria-label="附加本地 TeX 或 PDF" title="选择本地 .tex 或 .pdf 文件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="右键传入选文，或粘贴问题…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
+<div id="bottom"><div id="peopleRow"><div id="people"></div><button id="fullButton" title="全文与附件">全文</button></div><div id="chips"></div><div id="scope"></div>
+<div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="右键传入选文，或粘贴问题…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></section>`;
 document.documentElement.append(root);
 const $=id=>sh.getElementById(id),box=$('box'),feed=$('feed'),input=$('q');
 const labels={cx:'Codex',agy:'Antigravity'};
@@ -402,17 +443,6 @@ async function choose(file){
   preview=null;queueFigure(true);await readScope()
  }catch(e){notice=e.message;scope()}
 }
-$('attach').onclick=async e=>{
- if(!trusted(e)||busy)return;
- if(window.showOpenFilePicker){
-  try{
-    const [file]=await window.showOpenFilePicker({multiple:false,types:[
-      {description:'LaTeX / PDF',accept:{'text/plain':['.tex'],'application/pdf':['.pdf']}}]});
-    await choose(file);return
-  }catch(err){if(err.name==='AbortError')return}
- }
- const f=document.createElement('input');f.type='file';f.accept='.tex,.pdf';f.onchange=()=>choose(f.files[0]);f.click()
-};
 
 // Normalise coordinates against available space. A left-aligned bubble opens on
 // the left as well, even when the browser is resized between sessions.
@@ -658,6 +688,206 @@ function formatProse(parent,raw,depth=0,verbatim=false){
  flush(raw.length)
 }
 
+// Sources remain in tab memory. No file handles or excerpts are written to history.
+const mat=$('materials'),MiB=1024*1024;
+let linked=null,draft=null,extras=[],reading=false;
+const asFile=async f=>f.getFile?await f.getFile():f;
+const readUtf=async f=>new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+const maxBytes=22*MiB;
+function syncControls(){
+ const locked=busy||reading;
+ for(const b of mat.querySelectorAll('button,select'))b.disabled=locked;
+ $('fullButton').disabled=locked;$('attach').disabled=locked;
+ $('fullButton').classList.toggle('linked',!!linked);
+ $('fullButton').textContent=linked?'全文 ✓':'全文';
+ const chips=$('chips');chips.replaceChildren();
+ if(linked){
+  const b=el(chips,'button','',linked.doc.used.length+' 个文件 · '+linked.doc.length.toLocaleString()+' 字符');
+  b.onclick=()=>showMaterials(true)
+ }
+ for(const a of extras){
+  const b=el(chips,'button','',a.name+' ×');b.title='移除 '+a.name;
+  b.disabled=locked;b.onclick=()=>{if(!busy&&!reading){extras=extras.filter(v=>v!==a);syncControls();queueFigure(true)}}
+ }
+}
+function showMaterials(show){
+ if(busy||reading)return;
+ hideMath();mat.hidden=!show;
+ feed.inert=show;$('bottom').inert=show;
+ for(const id of ['gear','pastBtn'])$(id).disabled=show;
+ if(show){draft=linked;paintMaterials();$('materialScroll').scrollTop=0}
+ else{draft=null;syncControls();input.focus({preventScroll:true});scope();readScope()}
+}
+function paintMaterials(){
+ const out=$('assembly');out.replaceChildren();
+ if(draft){
+  const info=draft.doc,card=el(out,'div','file');
+  el(card,'strong','',draft.source.name+' · '+info.length.toLocaleString()+' 字符');
+  const roots=el(card,'select');roots.setAttribute('aria-label','主 TeX 文件');
+  for(const root of info.roots)roots.add(new Option(root,root));
+  roots.value=info.main;
+  roots.onchange=()=>loading(async()=>{draft=await assemble(draft.source,roots.value)});
+  details(card,'正文预览 · '+info.used.length+' 个文件',info.used.join('\n')+'\n\n'+info.text);
+  if(info.warnings.length)el(card,'div','warn','部分内容未展开\n'+info.warnings.join('\n'));
+  const bar=el(card,'div','row');
+  el(bar,'button','primary',draft===linked?'已关联 · 返回':info.warnings.length?'使用已读部分':'关联全文').onclick=()=>{
+    linked=draft;showMaterials(false)
+  };
+  el(bar,'button','','重新读取').onclick=()=>loading(async()=>{draft=await assemble(draft.source,info.main)});
+  el(bar,'button','','移除').onclick=()=>{draft=linked=null;paintMaterials()}
+ }else el(out,'small','','未关联。优先选 Overleaf 导出的源码 ZIP 或同步目录。');
+ const fs=$('files');fs.replaceChildren();
+ for(const item of extras){
+   const card=el(fs,'div','file');
+   details(card,item.name+' · '+item.note+(item.text?' · '+item.text.length+' 字符':''),item.text,item.image);
+   el(card,'button','','移除').onclick=()=>{extras=extras.filter(v=>v!==item);paintMaterials();queueFigure(true)}
+ }
+ $('materialError').textContent='';syncControls()
+}
+async function loading(fn){
+ if(busy||reading||demo)return;
+ if(mat.hidden)showMaterials(true);
+ reading=true;syncControls();$('materialError').textContent='本机读取中…';
+ let err='';
+ try{await fn()}catch(e){err=e.message||'无法读取文件。'}
+ finally{
+  reading=false;paintMaterials();
+  if(err){$('materialError').textContent=err;$('materialScroll').scrollTop=$('materialScroll').scrollHeight}
+ }
+}
+async function folderFiles(source){
+ const items=[];let bytes=0,seen=0;
+ async function one(f,name){
+  if(!/\.tex$/i.test(name)||/(?:^|\/)\./.test(name))return;
+  bytes+=f.size;
+  if(bytes>8*MiB||items.length>=400)throw Error('请选择更小的正文目录。');
+  items.push({name,text:await readUtf(f)})
+ }
+ async function walk(folder,pre,depth){
+  if(depth>24)throw Error('目录层级太深。');
+  for await(const [n,h] of folder.entries()){
+   if(n.startsWith('.')||n==='node_modules')continue;
+   if(++seen>8000)throw Error('文件过多，请选择论文子目录。');
+   if(h.kind==='directory')await walk(h,pre+n+'/',depth+1);
+   else if(/\.tex$/i.test(n))await one(await h.getFile(),pre+n)
+  }
+ }
+ if(source.folder)await walk(source.folder,'',0);
+ else for(const f of source.list)await one(f,f.webkitRelativePath.split('/').slice(1).join('/'));
+ return items
+}
+async function assemble(source,main=''){
+ let payload={op:'paper',main};
+ if(source.editor){
+   const a=await askHost({op:'excerpt',whole:true});
+   if(!a.source)throw Error('请重新加载扩展并打开主稿的源码编辑器。');
+   payload.files=[{name:'current.tex',text:a.source}];
+ }else if(source.folder||source.list)payload.files=await folderFiles(source);
+ else{
+   const f=await asFile(source.file);
+   if(f.size>maxBytes)throw Error('文件超过 22 MB，请解压后选文件夹。');
+   if(/\.zip$/i.test(f.name))payload.archive=(await fileURL(f)).split(',')[1];
+   else if(/\.tex$/i.test(f.name))payload.files=[{name:f.name,text:await readUtf(f)}];
+   else throw Error('请选择 .tex 或 .zip');
+ }
+ const doc=await askHost(payload);
+ return {source,doc}
+}
+async function chooseFiles(accept,multi,dir=false){
+ const type=accept.split(',');
+ if(dir&&window.showDirectoryPicker){
+  try{const folder=await window.showDirectoryPicker({mode:'read'});return {folder,name:folder.name}}
+  catch(e){if(e.name==='AbortError')return null}
+ }
+ if(!dir&&window.showOpenFilePicker){
+  try{return await window.showOpenFilePicker({multiple:multi,types:[{description:'PaperEdge',accept:{'application/octet-stream':type}}]})}
+  catch(e){if(e.name==='AbortError')return null}
+ }
+ return new Promise(resolve=>{
+  const f=document.createElement('input');f.type='file';f.multiple=multi;f.accept=accept;
+  if(dir)f.webkitdirectory=true;
+  f.oncancel=()=>resolve(null);
+  f.onchange=()=>resolve(dir?{list:[...f.files],name:f.files[0]?.webkitRelativePath?.split('/')[0]||'目录'}:[...f.files]);
+  f.click()
+ })
+}
+async function pickProject(dir){
+ const files=await chooseFiles('.tex,.zip',false,dir);if(!files)return;
+ const source=dir?files:{file:files[0],name:files[0].name};
+ await loading(async()=>{draft=await assemble(source)})
+}
+async function addFile(handle){
+ const f=await asFile(handle);
+ if(extras.length>=6)throw Error('本次最多选 6 份附件。');
+ if(!f.size||f.size>maxBytes)throw Error('文件为空或超过 22 MB。');
+ const ext=f.name.toLowerCase().split('.').pop(),name=f.name.slice(0,180);
+ let item={name};
+ if(ext==='zip'){
+  draft=await assemble({name,file:handle});return
+ }else if(['jpg','png','jpeg','webp'].includes(ext)){
+   if(f.size>5*MiB||extras.filter(a=>a.image).length>=4)throw Error('每张图最多 5 MB，合计最多 4 张。');
+   item.image=await fileURL(f);item.note='图片';
+ }else if(['pdf','docx'].includes(ext)){
+   const a=await askHost({op:'attachment',format:ext,data:(await fileURL(f)).split(',')[1]});
+   item.text=a.text;item.note=a.note;if(ext==='pdf')item.pdf=f;
+ }else if(['tex','txt','bib','md','csv','log'].includes(ext)){
+   if(f.size>400000)throw Error('文本过大，请选择节选。');
+   item.text=await readUtf(f);item.note='原始文字';
+   if(!item.text.trim()||item.text.includes('\0')||item.text.length>90000)throw Error('请使用非空 UTF-8 文本，每份最多 9 万字符。')
+ }else throw Error('不支持此格式。');
+ extras.push(item);if(item.pdf)queueFigure(true)
+}
+function attachmentPdf(){
+ const papers=extras.filter(f=>f.pdf);
+ if(papers.length>1&&!cachedPDF)throw Error('本轮有多份 PDF，请点“按图号查 PDF”指定一份。');
+ return cachedPDF||papers[0]?.pdf
+}
+async function addFiles(){
+ const files=await chooseFiles('.txt,.tex,.md,.bib,.csv,.log,.pdf,.docx,.png,.jpg,.jpeg,.webp,.zip',true);
+ if(!files?.length)return;
+ await loading(async()=>{
+   const errors=[];
+   for(const item of files){
+    try{await addFile(item)}catch(e){errors.push(item.name+' · '+e.message)}
+   }
+   if(errors.length)throw Error(errors.join(' / '))
+ });
+ if(extras.length)$('materialScroll').scrollTop=$('materialScroll').scrollHeight
+}
+function resetMaterials(){
+ selected=baseline=changed='';texFile=null;extras=[];linked=draft=null;pendingImage=null;cachedPDF=null;figRequest=null;preview=null;notice='';
+ syncControls();scope()
+}
+async function checkDocument(){
+ if(!linked)return null;
+ let latest;
+ try{latest=await assemble(linked.source,linked.doc.main)}
+ catch(e){throw Error('全文读取失败，请重新关联或移除。'+e.message)}
+ const prev=linked.doc;
+ if(latest.doc.text!==prev.text||JSON.stringify(latest.doc.used)!==JSON.stringify(prev.used)||JSON.stringify(latest.doc.warnings)!==JSON.stringify(prev.warnings)){
+  linked=latest;throw Error('正文已更新。请点「全文」查看新版本，确认后再次发送。')
+ }
+ return {text:prev.text,partial:!!prev.warnings.length}
+}
+$('fullButton').onclick=e=>{if(trusted(e))showMaterials(true)};
+$('doneMat').onclick=()=>showMaterials(false);
+$('filePaper').onclick=e=>{if(trusted(e))pickProject(false)};
+$('folderPaper').onclick=e=>{if(trusted(e))pickProject(true)};
+$('addMore').onclick=$('attach').onclick=e=>{if(trusted(e))addFiles()};
+$('linkPDF').onclick=async e=>{
+ if(!trusted(e))return;
+ const files=await chooseFiles('.pdf',false);
+ if(files?.length){cachedPDF=await asFile(files[0]);showMaterials(false);queueFigure(true)}
+};
+mat.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')showMaterials(false)};
+if(demo){$('attach').hidden=true;$('fullButton').hidden=true}
+
+$('watchTex').hidden=demo;
+$('watchTex').onclick=async e=>{
+ if(!trusted(e))return;
+ const fs=await chooseFiles('.tex',false);
+ if(fs?.length){await choose(fs[0]);showMaterials(false)}
+};
 // Store completed turns per project, separately from the brief model context.
 // Never persist pasted images, attachment handles, inferred excerpts or local paths.
 const recordsPane=$('journal');
@@ -689,6 +919,7 @@ function setMemory(turns){
  })
 }
 function openThread(turns=[]){
+ if(restored&&newActivity)resetMaterials();
  hideMath();feed.replaceChildren();currentTurns=turns;
  thread=turns[0]?.thread||crypto.randomUUID();
  for(const turn of turns){
@@ -799,13 +1030,14 @@ recordsPane.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')journal(false)
 if(!demo)chrome.runtime.onMessage.addListener(m=>{
  if(paperProject(location.href)!==project)return;
  if(m.toggle)toggle();
- if(!busy&&m.selection&&m.project===project){
+ if(!busy&&mat.hidden&&m.selection&&m.project===project){
    if(box.classList.contains('mini'))toggle();
    selected=m.selection; notice='';readScope();input.focus({preventScroll:true});
  }
 });
 const team=()=>[...sh.querySelectorAll('input:checked')].map(c=>c.value);
 function refresh(){
+ syncControls();
  $('pastBtn').disabled=busy;$('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
  const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
  $('send').disabled=busy||!n||!input.value.trim();
@@ -855,14 +1087,14 @@ function scope(){
  if(num<0){s.textContent='一次讨论一张图，请保留一个图号';return}
  if(!num){
   if(!demo&&preview?.text)details(s,preview.kind+' · '+preview.text.replace(/\s+/g,' ').slice(0,23)+'…',preview.text);
-  if(!demo&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='仅向勾选的服务发送。可右键传入选文或点 ＋ 选文件。';
+  if(!demo&&!linked&&!extras.length&&!feed.children.length&&!preview?.text&&!selected&&!texFile&&!cachedPDF)s.textContent='可右键传入选文，＋ 添加附件。';
   if(!demo)attachmentControls(s);
   return
  }
  if(figRequest?.num!==num||!figRequest.done){s.textContent='正在定位 Fig. '+num+'…';return}
  if(figRequest.error){
-  if(!demo&&editingSource()){
-   el(s,'span','warn','未读到图，仅按提供的文字讨论。点 ＋ 可选 PDF。');
+  if(!demo&&(editingSource()||extras.some(a=>a.image))){
+   el(s,'span','warn','未定位图号，仅按手动提供的材料讨论。');
    return
   }
   el(s,'span','warn',figRequest.error+' ');
@@ -882,8 +1114,8 @@ async function extract(num){
   if(num!==3)throw Error('演示稿只有 Fig. 3');
   return {caption:'Fig. 3 · 示意曲线，无实验数据',source:'示例稿',image:document.getElementById('chart').src}
  }
- if(!cachedPDF)throw Error('请先选编译后的 PDF，或粘贴截图。');
- const blob=await current(cachedPDF);
+ if(!attachmentPdf())throw Error('点「全文 → 按图号查 PDF」，或直接粘贴截图。');
+ const blob=await current(attachmentPdf());
  if(blob.size>22*1024*1024)throw Error('PDF 超过 22 MB，可粘贴图片。');
  if(!(await blob.slice(0,5).text()).startsWith('%PDF-'))throw Error('请先编译。');
  const a=await askHost({op:'figure',num,pdf:(await fileURL(blob)).split(',')[1]});
@@ -966,12 +1198,13 @@ async function stage(ids,ctx,turn,prev={}){
  }));return out
 }
 async function send(e){
- if(!trusted(e)||$('send').disabled||!config.hidden||!recordsPane.hidden)return;
+ if(!trusted(e)||$('send').disabled||!config.hidden||!recordsPane.hidden||!mat.hidden)return;
  busy=true;input.readOnly=true;refresh();
  try{
   const q=input.value.trim(),ids=team(),num=pendingImage?0:figNum();
   notice='';
   if(num<0){scope();return}
+  const manuscript=await checkDocument();
   const snap=demo?window.readExample():await localExcerpt();
   if(!demo&&!num&&!pendingImage&&snap.text&&preview?.text!==snap.text){
    preview=snap;
@@ -984,7 +1217,7 @@ async function send(e){
   if(num){
    if(!figRequest||figRequest.num!==num||figRequest.error)queueFigure(true);
    const req=figRequest;clearTimeout(timer);await locate(req);if(req.error){
-    if(demo||!editingSource()){scope();return}
+    if(demo||(!editingSource()&&!extras.some(a=>a.image))){scope();return}
     missing=true;
    }else{
     img=req.result.image;caption=req.result.caption;source=req.result.source;
@@ -995,7 +1228,17 @@ async function send(e){
   const context=img?(figureSource||selection):snap.text||'';
 
   const title=img?(num?'Fig. '+num+' · '+source+(figureSource?' · 含插图源码':''):'粘贴图片'):(context?snap.kind+' · '+context.length+' 字符':'仅问题和对话');
-  ensureProject();const ctx={q,context,caption,image:img||'',selection};
+  ensureProject();const pictures=extras.filter(f=>f.image).map(f=>f.image);
+  if(pictures.length+(img?1:0)>4)throw Error('图片过多，一次最多 4 张（含截图）。');
+  let photo=img?1:0;
+  const attachments=extras.map(a=>({name:a.name,note:a.image?'图 '+(++photo):a.note,text:a.text||''}));
+  const ctx={q,context,caption,image:img||'',selection,manuscript,attachments,pictures};
+  if((manuscript?.text.length||0)+attachments.reduce((sum,f)=>sum+f.text.length,0)>210000)throw Error('正文和附件合计超过 21 万字符，请减少附件。');
+  if(manuscript||extras.length){
+    const list=[...(manuscript?['主稿 · '+manuscript.text.length+' 字符'+(manuscript.partial?'（部分展开）':'')]:[]),...extras.map(a=>a.name)];
+    details(feed,'本轮材料 · '+list.length+' 项',list.join('\n'));
+    extras=[]
+  }
   preview=null;
   el(feed,'div','user',q);if(context||caption||img||missing)details(feed,(missing?'未读到图片 · ':'')+title,
    [selection&&figureSource&&!figureSource.includes(selection)?selection:'',context,caption].filter(Boolean).join('\n'),img);

@@ -12,7 +12,11 @@ A floating LaTeX review panel for Overleaf project pages. Ask one CLI agent or c
 
 **Try it offline.** Download and open `index.html`. It uses an illustrative manuscript and scripted responses. No sign-in, model call or installation is needed for the demo.
 
-## New in 0.5
+## New in 0.6
+
+**全文** links a main TeX file, multi-file folder or exported project ZIP. Preview the resolved chapters before sending. **＋** attaches supporting documents and images for one question. A separate optional Git utility keeps one-way, versioned source backups. [Setup, limits and data flow](docs/projects.md) · [中文使用说明](docs/zh.md)
+
+## Discussions and math
 
 - **Preview math in replies.** Hover over a highlighted expression or tab to it. Press Escape to close. Inline and display math use local KaTeX and browser MathML. Copy buttons preserve the original TeX. Custom macros and unsupported commands may show only the source.
 - **Continue a discussion.** The clock opens history for this project. Start a new thread, reopen an earlier one, delete a thread, clear the project or switch off local saving. Up to 50 questions and their responses are saved per project in this browser by default. See [what is stored](PRIVACY.md) before discussing private material.
@@ -22,7 +26,7 @@ A floating LaTeX review panel for Overleaf project pages. Ask one CLI agent or c
 
 - Select text and choose **用纸边讨论所选文字** in the browser context menu. Review the excerpt, type a question and send it. If the editor replaces the browser menu, paste text directly.
 - Choose **one** agent for a single reply. Choose **two** for independent replies followed by one exchange. A complete two-agent discussion uses four model calls. A missing first reply skips the exchange.
-- Attach a compiled PDF with **＋** and ask about `Fig. 3`. Preview the crop before sending. You can also paste an image. A local TeX file can supply matching figure environments or context for a selection.
+- Choose a compiled PDF with **全文 → 按图号查 PDF** and ask about `Fig. 3`. Preview the crop before sending. You can also paste an image. A local TeX file can supply matching figure environments or context for a selection.
 - Copy individual LaTeX snippets for figures, captions, equations, references and prose. You decide what to paste. PaperEdge has no write-back command.
 - Drag the header or the collapsed bubble. Use the sliders button to set model, reasoning effort, language, answer length and timeout. The interface is in Chinese. Answers can be in English.
 
@@ -39,7 +43,7 @@ python3 -m venv .venv
 .venv/bin/python install.py check
 ```
 
-If the installer cannot find a client, pass an absolute path with `--codex /path/to/codex` or `--agy /path/to/agy`. The Python packages are needed only for PDF cropping. Text and pasted images work without them. No administrator privileges are required.
+If the installer cannot find a client, pass an absolute path with `--codex /path/to/codex` or `--agy /path/to/agy`. The Python packages are needed only for PDF text and figure extraction. Plain text and pasted images work without them. No administrator privileges are required.
 
 4. Open `chrome://extensions` or `edge://extensions`. Enable developer mode, choose **Load unpacked**, and select the **extension** directory. The extension ID should match the one printed by the installer.
 5. Reload your regular Overleaf project tab. Click **讨论** at the bottom right. Test with a short non-sensitive sample first.
@@ -63,6 +67,7 @@ The repository contains the unpacked extension and a standalone demo. Edit the s
 ```sh
 node tests/sites.mjs
 node tests/history.mjs
+.venv/bin/python tests/project.py
 node tests/caption.mjs
 .venv/bin/python tests/installation.py
 .venv/bin/python tests/local.py

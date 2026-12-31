@@ -7,8 +7,11 @@ PaperEdge has no hosted backend, usage analytics or built-in account. The local 
 | Open a project page | The browser inserts a collapsed panel into a matching top-level tab. The panel does not scrape the editor. |
 | Open the panel | The native helper checks whether configured client executables exist. |
 | Select the context menu | The browser supplies the selected text, up to 8,000 characters, to that tab. The question is not sent automatically. |
+| Link a manuscript | The local helper receives the chosen ZIP or TeX files to assemble the manuscript. The selected agents receive the assembled source with every linked question and its exchange. |
+| Attach a file | Text, the extracted body of PDF or DOCX, or images go to the selected providers for this request. PDF and DOCX extraction happens in the local helper. |
+| Back up via Git | The separate opt-in script fetches from the Git host you supply. It writes potentially confidential source snapshots to disk and has no connection to model providers. |
 | Choose TeX | The file is read in the tab. A unique selection can be expanded with local context. The settings panel can disable this. |
-| Type a figure number | A user-selected PDF goes to the local Python helper for cropping. The full PDF is not sent to the agent. The resulting preview may include adjacent text. |
+| Type a figure number | A user-selected PDF goes to the local Python helper for cropping. The original PDF binary is not sent to the agent. Attaching a PDF with **＋** also sends extracted text. The resulting preview may include adjacent text. |
 | Send | Each chosen CLI receives the question, applicable selection, excerpt, caption, image, and up to two recent questions with its own first-round answers. A matching figure environment may be included when enabled. The project URL is removed before native transport. |
 | Use two agents | Each receives its own first reply and the other agent's first reply during the exchange. Both providers may retain those inputs. |
 | Refresh models | Reads a local Codex model catalog and invokes the official Antigravity model list if configured. Client services may be contacted. |

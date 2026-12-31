@@ -19,7 +19,7 @@ chrome.contextMenus.onClicked.addListener((info,tab)=>{
 chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
  if(!ok(sender.url)||paperProject(sender.url)!==msg.project||sender.frameId!==0||!sender.tab||sender.id!==chrome.runtime.id)return;
  (async()=>{
-  if(!['check','figure','models'].includes(msg.op))throw Error('请求无效');
+  if(!['check','figure','paper','attachment','models'].includes(msg.op))throw Error('请求无效');
   return new Promise((resolve,reject)=>{
     const port=chrome.runtime.connectNative(host);
     port.onDisconnect.addListener(()=>reject(Error(chrome.runtime.lastError?.message||'Native host closed')));

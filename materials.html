@@ -1,0 +1,15 @@
+<section id="materials" hidden>
+ <div class="row"><strong>全文与附件</strong><button id="doneMat">返回</button></div>
+ <div id="materialScroll">
+  <b>全文 · 关联到当前对话</b>
+  <div id="sources" class="row"><button id="filePaper">项目 ZIP / TeX</button><button id="folderPaper">文件夹</button><button id="editorPaper" hidden>当前文件</button></div>
+  <div id="assembly"></div>
+  <small>只提取主文件和引用的 TeX 文字，不运行 LaTeX。开启后每次提问都发给勾选的服务，两轮用同一版。</small>
+  <details><summary>如何单向备份整个项目？</summary><small>如果账号提供 Git 集成，在电脑上打开 PaperEdge 文件夹里的 Backup.command（macOS），输入官方 Git 地址。可选定时备份，再用这里的“项目 ZIP”关联本地 latest.zip。无 Git 权限时可直接选择网页导出的源码 ZIP。备份不回写。</small></details>
+  <b>本次附件</b>
+  <div id="files"></div>
+  <div class="row"><button id="addMore">＋ 选附件</button><button id="linkPDF">按图号查 PDF</button><button id="watchTex" hidden>本地选段</button></div>
+  <small>PDF、Word 仅提取文字。图片请单独添加。附件会随本次讨论发送，之后自动移除。按图号查阅的 PDF 只用来定位截图。</small>
+  <div id="materialError" class="warn" role="status"></div>
+ </div>
+</section>

@@ -8,7 +8,7 @@ with TemporaryDirectory() as tmp:
     home=Path(tmp)
     path=home/'copy with spaces'
     path.mkdir()
-    for f in ('bridge.py','install.py','pdf_extract.py'):
+    for f in ('bridge.py','install.py','pdf_extract.py','paper.py'):
         shutil.copy(root/f,path)
     (path/'extension').mkdir()
     shutil.copy(root/'extension/manifest.json',path/'extension')
