@@ -12,7 +12,7 @@ def request(body,source=origin):
     if source!=origin:assert not res.stdout;return
     assert len(res.stdout)-4==struct.unpack('=I',res.stdout[:4])[0]
     return json.loads(res.stdout[4:])
-assert set(request({'op':'check'}))=={'cx','agy'}
+assert set(request({'op':'check'}))=={'cx','agy','deepseek','dsh','wbcn','wbglobal','qodercn'}
 request({'op':'check'},'chrome-extension://other/')
 img=request({'op':'figure','num':2,'pdf':base64.b64encode(sample()).decode()})
 assert img['page']==1 and img['caption']=='Fig. 2: Second' and img['image'].startswith('data:image/jpeg;')

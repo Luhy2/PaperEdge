@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Native messaging endpoint. No listening socket and no automatic sends."""
 from pathlib import Path
+import providers
 import sys, os, json, re, base64, struct, tempfile, subprocess, signal
 
 HERE = Path(__file__).resolve().parent
@@ -40,7 +41,9 @@ def checked_image(data):
 
 TIMEOUTS=(60,150,300,600)
 EFFORTS=('none','minimal','low','medium','high','xhigh','max','ultra','persistent')
-ENV=dict(os.environ,PATH='/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:'+str(HOME/'.local/bin')+':'+':'.join(str(Path(v).parent) for v in [CODEX, AGY] if v))
+ENV=dict(os.environ,PATH='/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:'+str(HOME/'.local/bin')+':'+':'.join(str(Path(v).parent) for v in [CODEX, AGY, binary("node")] if v))
+ENV.pop('DEEPSEEK_API_KEY',None)
+PROVIDERS={'cx','agy'} | providers.IDS
 def models():
     # Read the official client's local catalog; do not touch auth files or send a model request.
     data={'cx':[],'agy':[],'errors':{}}
@@ -79,7 +82,8 @@ def models():
 def settings(m):
     opt=m.get('options') or {}
     model=opt.get('model','');effort=opt.get('effort','')
-    if model and not re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}',model):
+    pattern = r'[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,99}' if m['id'] in providers.COMMANDS else r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}'
+    if model and (not isinstance(model,str) or not re.fullmatch(pattern,model)):
         raise PublicError('模型名称无效，请重新选择。')
     if effort and effort not in EFFORTS: raise PublicError('请重新选择思考强度。')
     if m['id']=='agy' and effort and not model.endswith('-'+effort):
@@ -101,11 +105,11 @@ EDITING_RULES = r'''
 def instructions(m):
     agent=m['id']
     peers=m.get('peers',{})
-    if not isinstance(peers,dict) or agent in peers or not set(peers)<={'cx','agy'}:
+    if agent not in PROVIDERS or not isinstance(peers,dict) or agent in peers or not set(peers)<=PROVIDERS:
         raise PublicError('讨论参与者无效。')
     if bool(m.get('own'))!=bool(peers):raise PublicError('交叉意见不完整。')
     if not m.get('q','').strip():raise PublicError('问题为空。')
-    phase=('交叉讨论。直接说明你是否需要修正自己的首轮判断，指出对方最有价值的依据或未解决的分歧。'
+    phase=('交叉讨论。直接说明你是否需要修正自己的首轮判断，结合其他参与者的首轮观点，点出最有价值的依据或未解决的分歧。'
            '意见相同时用一句话补充具体改法，不重复问候或请求作者重发。'
         if peers else '独立评阅。独立判断，不假定其他人给了什么意见。')
     data={k:m.get(k) for k in ('q','selection','context','caption','manuscript','attachments','history','own','peers')}
@@ -138,7 +142,7 @@ def failure(s):
         if re.search(pattern,s):return PublicError(hint)
     return PublicError('客户端未完成本轮请求，未自动重试。')
 
-def run_cli(cmd,folder,stdin=None,timeout=150,stream=False,notify=None):
+def run_cli(cmd,folder,stdin=None,timeout=150,stream=False,notify=None,env=None):
     import threading
     def stop(sig=signal.SIGTERM):
         try:os.killpg(p.pid,sig)
@@ -150,7 +154,7 @@ def run_cli(cmd,folder,stdin=None,timeout=150,stream=False,notify=None):
     done=threading.Event()
     with tempfile.TemporaryFile(dir=folder) as err:
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err,
-                           cwd=folder,env=ENV,start_new_session=True)
+                           cwd=folder,env=ENV if env is None else env,start_new_session=True)
         timer=threading.Timer(timeout,expire);timer.daemon=True
         old=signal.getsignal(signal.SIGTERM)
         def terminate(*_):
@@ -204,7 +208,11 @@ def review(m):
             image=Path(folder)/(('figure' if not i else 'figure'+str(i+1))+'.'+suffix)
             image.write_bytes(data)
             images.append(image)
-        if m['id']=='cx' and CODEX:
+        if m['id']=='deepseek':
+            text=providers.chat(prompt,entries,model,effort,timeout)
+        elif m['id'] in providers.COMMANDS:
+            text=providers.run(m['id'],prompt,model,effort,timeout,folder,run_cli,ENV,entries,images)
+        elif m['id']=='cx' and CODEX:
             result=Path(folder)/'answer.txt'
             cmd=[CODEX,'exec','--ignore-user-config','--no-read-memories','--no-subagents','--web-search','disabled',
                  '--skip-git-repo-check','--sandbox','read-only','--ephemeral','--color','never',
@@ -234,7 +242,7 @@ def handle(m):
     if m.get('op') in ('paper','attachment'):
         from paper import process
         return process(m)
-    if m.get('op')=='check':return {'cx':bool(CODEX),'agy':bool(AGY)}
+    if m.get('op')=='check':return {'cx':bool(CODEX),'agy':bool(AGY),**providers.available()}
     if m.get('op')=='models':return models()
     if m.get('op')=='figure':return extract_pdf(base64.b64decode(m['pdf'],validate=True),int(m['num']))
     if m.get('op')=='review':return review(m)
@@ -247,7 +255,7 @@ def main():
     size,=struct.unpack('=I',sys.stdin.buffer.read(4))
     if size>33*1024**2:return
     try:result=handle(json.loads(sys.stdin.buffer.read(size)))
-    except PublicError as err:result={'error':str(err)}
+    except (PublicError,providers.ProviderError) as err:result={'error':str(err)}
     except Exception:result={'error':'本机处理失败，请检查 PDF 或本机程序。'}
     emit(result)
 if __name__=='__main__':main()

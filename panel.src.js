@@ -14,7 +14,7 @@ sh.innerHTML=`<style>/*STYLE*//*ACCENT*//*EXTRACSS*/</style>
 <button id="bubble" title="点击打开，按住拖动" class="row"><img alt="" src="data:image/png;base64,PAPER_ICON_DATA">讨论</button>
 <div id="panelContent"><header class="row" title="拖动标题栏移动，拖动边缘或四角调整大小"><svg class="grip" width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.25"/><circle cx="9" cy="4" r="1.25"/><circle cx="3" cy="9" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="3" cy="14" r="1.25"/><circle cx="9" cy="14" r="1.25"/></svg><img class="brand" alt="" src="data:image/png;base64,PAPER_ICON_DATA"><strong>纸边</strong><span id="mark" hidden>预设演示</span><span id="route"></span><button hidden id="stop" title="停止当前回答">停止</button><button id="pastBtn" title="项目历史与新对话" aria-label="历史记录" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7.2M3 5v6h6M12 7v5l3 2"/></svg></button><button id="gear" title="模型与设置" aria-label="模型与设置" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button><button id="fold" aria-label="收起" title="收起">−</button></header><!--SETTINGS--><!--HISTORY--><!--MATERIALS-->
 <div id="feed" role="log" aria-live="polite"></div>
-<div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，勾两位先独立回答再交叉讨论"></div><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
+<div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，多选先独立回答再交叉讨论"></div><button id="moreAgents" title="更多 Agent，接入方法见模型与设置" aria-controls="people" aria-expanded="false">更多</button><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
 <div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="问这一段，或粘贴内容…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></div></section>`;
 document.documentElement.append(root);
 const $=id=>sh.getElementById(id),box=$('box'),feed=$('feed'),input=$('q');
@@ -27,6 +27,7 @@ const askHost=async msg=>{
  ensureProject();const res=await chrome.runtime.sendMessage({...msg,project});
  if(!res||res.error)throw Error(res?.error||'请重新加载网页后再试');return res
 };
+/*AGENTS*/
 /*PREFERENCES*/
 /*MATCH*/
 /*ATTACHMENTS*/
@@ -49,26 +50,28 @@ if(!demo)chrome.runtime.onMessage.addListener(m=>{
    selected=m.selection; notice='';readScope();input.focus({preventScroll:true});
  }
 });
-const team=()=>[...sh.querySelectorAll('input:checked')].map(c=>c.value);
+const team=()=>[...$('people').querySelectorAll('input:checked')].map(c=>c.value);
 function refresh(){
  syncControls();
  $('pastBtn').disabled=busy;$('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
- const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
- $('route').title=n>1?'两位分别回答，再互看首轮意见，各回应一次。完整讨论共 4 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
+ const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉 · '+(2*n)+' 次':n?'单独询问':'选择参与者';
+ $('route').title=n>1?n+' 位分别回答，再互看所有首轮意见，各回应一次。完整讨论共 '+(2*n)+' 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
  $('send').disabled=busy||!n||!input.value.trim();
  fitQuestion();
- for(const c of sh.querySelectorAll('input'))c.disabled=busy||!ready[c.value]
+ updateAgents()
 }
 function renderTeam(){
  const selected=team(),first=!$('people').children.length;$('people').replaceChildren();
+ const basic=el($('people'),'div','primaryAgents'),extra=el($('people'),'div','otherAgents');
  for(const id of Object.keys(labels)){
+  if(demo&&extraAgents[id])continue;
 
-  const l=el($('people'),'label'),c=el(l,'input');c.type='checkbox';c.value=id;
+  const l=el(extraAgents[id]?extra:basic,'label'),c=el(l,'input');c.type='checkbox';c.value=id;
   c.checked=!!ready[id]&&(first?id==='cx'||(demo&&id==='agy'):selected.includes(id));
-  if(!ready[id])l.title=id==='agy'?'需要官方 agy CLI':'本机尚未连接';
+  if(!ready[id])l.title=extraAgents[id]?.hint||(id==='agy'?'需要官方 agy CLI':'本机尚未连接');
   if(ready[id])l.title=modelTitle(id);l.append(labels[id]);c.onchange=refresh
  }
- if(!team().length){const c=[...sh.querySelectorAll('input')].find(c=>ready[c.value]);if(c)c.checked=true}
+ if(first&&!team().length){const c=[...$('people').querySelectorAll('input')].find(c=>ready[c.value]);if(c)c.checked=true}
  refresh()
 }
 async function connect(){
@@ -154,7 +157,7 @@ function locate(req){
 }
 function answer(id){
  const m=el(feed,'div','msg '+id),bar=el(m,'div','row');
- el(bar,'span','badge',id==='cx'?'C':'A');el(bar,'span','',labels[id]);
+ el(bar,'span','badge',extraAgents[id]?.badge||(id==='cx'?'C':'A'));el(bar,'span','',labels[id]);
  const badge=el(bar,'small','',modelTitle(id));
  return {row:el(m,'div','body','正在等待…'),badge}
 }
@@ -245,6 +248,7 @@ async function send(e){
   const title=img?(num?'Fig. '+num+' · '+source+(figureSource?' · 含插图源码':''):'粘贴图片'):(context?snap.kind+' · '+context.length+' 字符':'仅问题和对话');
   ensureProject();const pictures=extras.filter(f=>f.image).map(f=>f.image);
   if(pictures.length+(img?1:0)>4)throw Error('图片过多，一次最多 4 张（含截图）。');
+  if(img||pictures.length)validateImageTeam(ids);
   let photo=img?1:0;
   const attachments=extras.map(a=>({name:a.name,note:a.image?'图 '+(++photo):a.note,text:a.text||''}));
   const ctx={q,context,caption,image:img||'',selection,manuscript,attachments,pictures};
@@ -255,6 +259,7 @@ async function send(e){
     extras=[]
   }
   preview=null;
+  showExtras=false;
   el(feed,'div','user',q);if(context||caption||img||missing)details(feed,(missing?'未读到图片 · ':'')+title,
    [selection&&figureSource&&!figureSource.includes(selection)?selection:'',context,caption].filter(Boolean).join('\n'),img);
   selected='';changed='';pendingImage=null;figRequest=null;notice='';input.value='';scope();refresh();follow();

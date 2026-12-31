@@ -6,27 +6,34 @@
 
 **A lightweight writing companion for Overleaf.** Polish a paragraph, question a claim, or fix the layout of an equation or figure, right beside your draft.
 
-**Ask one agent, or let two compare notes.** Select Codex or Antigravity for a single answer. Select both for two independent answers, followed by one round of feedback on each other's reasoning.
+**Ask one agent or bring several into the discussion.** Choose Codex, Antigravity, DeepSeek (API or DSH), WorkBuddy (China or International), or Qoder CN. Each selected agent answers independently before a single exchange.
 
 ## Install
 
-Use Chrome or Edge, Python 3.9+, and a signed-in [Codex CLI](https://developers.openai.com/codex/cli/) or [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli). Tested on macOS. Linux registration is untested. Windows installation is not yet supported.
+Use Chrome or Edge, Python 3.9+ and **one** configured agent. Tested on macOS. Linux registration is untested. Windows installation is not yet supported.
+
+**[Set up your provider](docs/providers.md)** · Already signed in to Codex CLI or Antigravity CLI? Continue below. For DeepSeek, WorkBuddy or Qoder CN, run `python3 providers.py` from the extracted folder or open `Connect.command` on macOS. No Codex or Antigravity account is required.
 
 <details>
 <summary><strong>Install with an agent</strong> — copy this prompt into a local coding agent</summary>
 
 ```text
-Install PaperEdge v0.6.2 on this computer.
+Install PaperEdge v0.7.0 on this computer.
 Use https://github.com/Luhy2/PaperEdge
-Check for macOS or Linux, Chrome or Edge, Python 3.9+ and an official CLI (codex or agy).
-Use the v0.6.2 tag in a stable user-owned folder such as ~/PaperEdge.
-Inspect the README and install.py first. Preserve existing installs and local changes.
+Check for macOS or Linux, Chrome or Edge and Python 3.9+.
+Use the v0.7.0 tag in a stable user-owned folder such as ~/PaperEdge.
+Inspect the README, docs/providers.md, providers.py and install.py first. Preserve existing files.
+Use my preferred provider. If I have not chosen one, ask which one I want.
+Codex CLI, Antigravity CLI, DeepSeek API or DSH, WorkBuddy CN or International
+and Qoder CN are supported. One is enough. Guide me through only the selected setup.
+Let me run python3 providers.py for interactive sign-in or key entry on my own terminal.
+Never request or display credentials. Ask me before installing extra client software.
 From the project root run these commands, stopping on errors.
 python3 -m venv .venv
 .venv/bin/python install.py install
 .venv/bin/python install.py check
 
-If needed, pass the detected CLI path using --codex or --agy on the install command.
+Use --codex, --agy, --dsh, --codebuddy or --qodercn for custom CLI paths as needed.
 Skip optional PDF packages unless requested. Leave logins and credentials to me.
 Verify the output says Registered for my browser. Report missing prerequisites or conflicts.
 Give me the expected extension ID and the absolute path to the extension subfolder.
@@ -41,8 +48,8 @@ The installer registers the local helper. Finish in the browser by enabling deve
 <details>
 <summary><strong>Install manually</strong> — download the ZIP and run three commands</summary>
 
-1. [Download PaperEdge 0.6.2](https://github.com/Luhy2/PaperEdge/releases/download/v0.6.2/PaperEdge-0.6.2.zip). Unzip it into a stable folder and open a terminal in the directory containing `install.py`.
-2. Register and check the local helper. No administrator privileges are needed.
+1. [Download PaperEdge 0.7.0](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-0.7.0.zip). Unzip it into a stable folder and open a terminal in the directory containing `install.py`.
+2. [Configure one agent](docs/providers.md) if needed. Run `python3 providers.py status` to inspect the optional routes. Register and check the local helper without administrator privileges.
 
    ```sh
    python3 -m venv .venv
@@ -50,16 +57,16 @@ The installer registers the local helper. Finish in the browser by enabling deve
    .venv/bin/python install.py check
    ```
 
-   If a client is missing, append `--codex /path/to/codex` or `--agy /path/to/agy` to the install command and rerun the check. Look for `Registered` next to your browser's path.
+   If needed, append the executable path with `--codex`, `--agy`, `--dsh`, `--codebuddy` or `--qodercn` to the install command. Rerun the check and look for `Registered` next to your browser’s path.
 
 3. Open `chrome://extensions` or `edge://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the **extension** subfolder. Check that its ID matches the one printed by the installer.
-4. Reload your Overleaf project tab and click **讨论** in the bottom right. Try a short, non-sensitive sample first.
+4. Reload your Overleaf project tab and click **讨论** in the bottom right. **更多** reveals the additional agents. Start with one agent and a non-sensitive sample.
 
 **Optional PDF support.** To extract PDF text or crop figures, run `.venv/bin/python -m pip install -r requirements.txt` in the same directory. Prose, pasted images and math previews work without these packages.
 
 </details>
 
-[Try the offline demo](https://github.com/Luhy2/PaperEdge/releases/download/v0.6.2/PaperEdge-demo.html) · [Privacy](PRIVACY.md) · [License](LICENSE)
+[Try the offline demo](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-demo.html) · [Privacy](PRIVACY.md) · [License](LICENSE)
 
 ![PaperEdge showing the peak of a Gaussian density as a typeset hover preview and a copyable English caption](docs/preview-en.png)
 
@@ -78,19 +85,20 @@ Select text in Overleaf, right-click **用纸边讨论所选文字**, then ask a
 
 **Try it offline.** Open the downloaded demo or the repository’s [index.html](index.html) in your browser. The sample shows both agents discussing *therefore*. Uncheck one and ask about `Fig. 3`. The replies are scripted. No installation, sign-in or model calls are needed.
 
-A single question to one agent makes one call. A complete two-agent discussion makes four. If either first answer is missing, the exchange is skipped. In a paired discussion, both services receive your question and selected material. Each sees the other’s first reply during the exchange. Check [what is sent and saved](PRIVACY.md) before sharing private work.
+A single agent makes one request. A complete group discussion makes two requests per agent, so three agents make six. If any first answer is missing, the exchange is skipped. Each selected service receives your question and materials. During the exchange it also sees every other first answer. Check [what is sent and saved](PRIVACY.md) before sharing private work.
 
 ## In the floating panel
 
 - **Math and LaTeX.** Hover over a highlighted expression or focus it with Tab. Escape closes the local preview. Copying keeps the original TeX. Custom macros may show only the source.
 - **Figures.** Use **材料 → 按图号查 PDF** to choose a compiled PDF and ask about `Fig. 3`. Check the crop first, or paste a screenshot.
-- **Move and resize.** Drag the header or the collapsed button to move the panel. Drag any edge or corner to resize it. The browser remembers your preferred size and position. A smaller viewport temporarily limits the panel without changing the saved size.
+- **Agents.** Open **更多** and select the participants. The sliders open **更多 Agent** for optional models and reasoning levels. See [accounts, images and troubleshooting](docs/providers.md).
+- **Move and resize.** Drag the header or collapsed button to move the panel. Drag an edge or corner to resize it. The browser remembers your preferred size and position.
 - **Settings and history.** Use the sliders to set model, reasoning effort, language, length and timeout. The clock opens local history, which keeps up to 50 completed questions per project by default. You can turn off saving and delete conversations separately.
 - **Optional context.** Attach files with **＋** for one question. Under **材料**, add a local TeX file for nearby context or link a manuscript from TeX, a folder or a project ZIP. **全文 ✓** indicates that each question includes the linked manuscript. An optional standalone Git utility saves one-way snapshots. [Details and limits](docs/projects.md)
 
 **Updating an unpacked installation.** Keep the same extension directory and ID. Reload PaperEdge in the browser's extension manager, then refresh the project tab.
 
-**Client setup and removal.** If a model is missing, check the CLI installation and sign-in, then refresh the model list in settings. Catalog entries do not guarantee access. Rerun the installer after changing CLI paths. Before moving or deleting the project directory, run `.venv/bin/python install.py uninstall` and remove the extension in the browser.
+**Client setup and removal.** [Check login and model access](docs/providers.md#verify-and-troubleshoot) and rerun installation after changing CLI paths. Before moving or deleting the project directory, run `.venv/bin/python install.py uninstall` and remove the extension in the browser. Separate credentials and client installations remain in your user directory.
 
 ## Scope and limits
 

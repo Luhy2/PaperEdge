@@ -6,27 +6,32 @@
 
 **写到哪，讨论到哪。** 在 Overleaf 旁边打开一个轻量浮窗，润色一段话，推敲一句结论，或调整公式和插图的排版。
 
-**勾一位单独问，勾两位一起讨论。** 只勾 Codex 或 Antigravity，得到一份回答。两位都勾上，各自先独立回答，再交换意见，各回应一次。
+**勾一位单独问，多选一起讨论。** 支持 Codex、Antigravity、DeepSeek（API 或 DSH）、WorkBuddy（国内或国际）和 Qoder CN。多选时先各自回答，再互看首轮意见，各回应一次。
 
 ## 安装
 
-准备 Chrome 或 Edge、Python 3.9 及以上版本，并安装和登录 [Codex CLI](https://developers.openai.com/codex/cli/) 或 [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) 中的至少一个。已在 macOS 上测试，Linux 注册流程尚未实测，暂不支持 Windows 安装。
+准备 Chrome 或 Edge、Python 3.9 及以上版本，**只需配置一家服务**。已在 macOS 上测试，Linux 注册流程尚未实测，暂不支持 Windows 安装。
+
+**[各家配置与登录指南](docs/providers.zh-CN.md)**　已经登录 Codex CLI 或 Antigravity CLI 的用户可直接安装。使用 DeepSeek、WorkBuddy 或 Qoder CN 时，在解压后的目录运行 `python3 providers.py`，macOS 也可以双击 `Connect.command`。无需另外注册 Codex 或 Antigravity。
 
 <details>
 <summary><strong>让 Agent 帮忙安装</strong>　展开后复制提示词，发给能操作本机的编程助手</summary>
 
 ```text
-请帮我在这台电脑上安装纸边 PaperEdge v0.6.2。
+请帮我在这台电脑上安装纸边 PaperEdge v0.7.0。
 仓库地址是 https://github.com/Luhy2/PaperEdge
-确认本机是 macOS 或 Linux，装有 Chrome 或 Edge、Python 3.9+，
-并有至少一个官方命令行客户端（codex 或 agy）。
-使用仓库的 v0.6.2 标签，安装在稳定的用户目录（例如 ~/PaperEdge）。先检查 README 和 install.py。
+确认本机是 macOS 或 Linux，装有 Chrome 或 Edge、Python 3.9+。
+只配置我选择的服务。若我尚未指定，请先问我想使用哪一家。
+支持 Codex CLI、Antigravity CLI、DeepSeek API 或 DSH、WorkBuddy 国内或国际、Qoder CN。
+使用仓库的 v0.7.0 标签，安装在稳定的用户目录（例如 ~/PaperEdge）。先检查 README、docs/providers.zh-CN.md、providers.py 和 install.py。
+如需登录或输入密钥，引导我在自己的终端运行 python3 providers.py。不要索取或展示凭据。
+安装额外客户端前先告诉我包名和安装位置，并征求我的同意。
 保留已有安装和本地修改。在项目根目录依次执行以下命令，出错时停下来排查。
 python3 -m venv .venv
 .venv/bin/python install.py install
 .venv/bin/python install.py check
 
-如果未自动找到客户端，在安装命令后用 --codex 或 --agy 指定找到的可执行文件绝对路径。
+需要指定客户端绝对路径时，使用 --codex、--agy、--dsh、--codebuddy 或 --qodercn。
 除非我要求读 PDF，否则跳过可选依赖。登录由我自己完成，请勿读取或索取账号凭据。
 核对检查结果中我的浏览器对应路径前有 Registered，如有缺失或冲突请说明。
 给我预期的扩展 ID 和 extension 子目录的绝对路径，带我在浏览器里加载已解压的扩展、核对 ID、刷新 Overleaf。
@@ -40,8 +45,8 @@ python3 -m venv .venv
 <details>
 <summary><strong>手动安装</strong>　展开查看下载地址和三条命令</summary>
 
-1. [下载纸边 0.6.2](https://github.com/Luhy2/PaperEdge/releases/download/v0.6.2/PaperEdge-0.6.2.zip)，解压到平时不会移动的位置。在包含 `install.py` 的目录打开终端。
-2. 注册并检查本机助手，无需管理员权限。
+1. [下载纸边 0.7.0](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-0.7.0.zip)，解压到平时不会移动的位置。在包含 `install.py` 的目录打开终端。
+2. 按[配置指南](docs/providers.zh-CN.md)选好一条通道，运行 `python3 providers.py status` 可查看新增通道的状态。然后执行以下三条命令，无需管理员权限。
 
    ```sh
    python3 -m venv .venv
@@ -49,16 +54,16 @@ python3 -m venv .venv
    .venv/bin/python install.py check
    ```
 
-   如果找不到客户端，在第二条命令末尾加 `--codex /绝对路径/codex` 或 `--agy /绝对路径/agy`，再运行第三条。确认对应浏览器的路径前显示 `Registered`。
+   若找不到客户端，在安装命令后用 `--codex`、`--agy`、`--dsh`、`--codebuddy` 或 `--qodercn` 指定可执行文件绝对路径，再运行检查命令。确认对应浏览器的路径前显示 `Registered`。
 
 3. 打开 `chrome://extensions` 或 `edge://extensions`，开启**开发者模式**，点击**加载已解压的扩展程序**，选中项目里的 **extension** 子目录。核对扩展 ID 与终端显示的一致。
-4. 刷新 Overleaf 项目页，点击右下角的「讨论」。先用一小段非敏感文字试用。
+4. 刷新 Overleaf 项目页。点击右下角「讨论 → 更多」，先勾选一位，用一小段非敏感文字试用。
 
 **PDF 功能可选。** 需要从 PDF 提取文字或按图号裁图时，在同一目录运行 `.venv/bin/python -m pip install -r requirements.txt`。只处理文字、粘贴图片或预览公式时可跳过。
 
 </details>
 
-[下载离线演示](https://github.com/Luhy2/PaperEdge/releases/download/v0.6.2/PaperEdge-demo.html) · [详细使用说明](docs/zh.md) · [数据与权限](PRIVACY.md) · [许可证](LICENSE)
+[下载离线演示](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-demo.html) · [详细使用说明](docs/zh.md) · [数据与权限](PRIVACY.md) · [许可证](LICENSE)
 
 ![在论文旁讨论高斯曲线，悬停查看峰值公式，复制中文图注](docs/preview-zh.png)
 
@@ -77,11 +82,12 @@ python3 -m venv .venv
 
 **离线试用**　用浏览器打开下载的演示文件，或仓库里的 [index.html](index.html)。先看两位 Agent 怎么讨论 *therefore*，再只勾一位问问 `Fig. 3`。演示使用预设回复，无需安装或登录，不调用模型。
 
-单问调用一次，完整双人讨论调用四次。如果一方首轮失败，会保留已有答复并跳过互评。双选时两边都会收到你发的问题和所选材料，互评时还会收到对方的首轮回答。分享未公开的稿件前请先核对[数据说明](PRIVACY.md)。
+单问发出一次请求。多人讨论每位共两次请求，三位合计六次。某位首轮失败时会保留已有回答并跳过互评。每位都会收到本题材料，互评时还会收到其他参与者的首轮回答。未公开稿件请先核对[数据说明](PRIVACY.md)。
 
 ## 浮窗怎么用
 
-- **移动和缩放**　拖动标题栏或收起后的按钮可以移动。鼠标放到任意边缘或四角，出现双向箭头后按住拖动。浏览器会记住位置和展开尺寸。浏览器变小时，浮窗会暂时缩小。
+- **选择 Agent**　点「更多」勾选，点滑杆 →「更多 Agent」设置模型和思考强度。[登录、图片支持与排障](docs/providers.zh-CN.md)
+- **移动和缩放**　拖动标题栏或收起后的按钮移动浮窗。拖动任意边缘或四角调整尺寸。浏览器会记住位置和展开尺寸。
 - **公式与源码**　鼠标移到回复里带底色的公式上，或按 Tab 聚焦，即可预览。按 Esc 关闭。复制时保留原始 LaTeX。自定义宏可能只显示源码。
 - **按图号讨论**　点击「材料 → 按图号查 PDF」，选择编译后的 PDF，再问 `Fig. 3`。发送前请核对裁剪范围，也可直接粘贴截图。
 - **设置和历史**　点击滑杆选择模型、思考强度、回复语言、长度和超时。时钟按钮打开项目历史。默认每个项目在当前浏览器保存最近 50 条已完成的问题和回答，可以关闭保存或删除已有记录。
@@ -89,7 +95,7 @@ python3 -m venv .venv
 
 **更新**　保留原来的扩展目录和 ID，更新文件后在扩展管理页重新加载，再刷新项目页。
 
-**排查与移除**　找不到模型时，检查客户端安装和登录状态，再到设置刷新列表。列表里的型号以实际账号权限为准。客户端路径变化后重新运行安装命令。移动或删除项目目录前，先运行 `.venv/bin/python install.py uninstall`，再从浏览器移除扩展。
+**排查与移除**　[检查登录和模型权限](docs/providers.zh-CN.md#检查和排障)。客户端路径变化后重新运行安装命令。移动或删除项目目录前，先运行 `.venv/bin/python install.py uninstall`，再移除扩展。该命令会保留另行安装的客户端和账号配置。
 
 ## 适用范围
 

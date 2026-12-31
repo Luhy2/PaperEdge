@@ -8,7 +8,7 @@ with TemporaryDirectory() as tmp:
     home=Path(tmp)
     path=home/'copy with spaces'
     path.mkdir()
-    for f in ('bridge.py','install.py','pdf_extract.py','paper.py'):
+    for f in ('bridge.py','install.py','providers.py','pdf_extract.py','paper.py'):
         shutil.copy(root/f,path)
     (path/'extension').mkdir()
     shutil.copy(root/'extension/manifest.json',path/'extension')
@@ -24,7 +24,8 @@ with TemporaryDirectory() as tmp:
         msg=b'{"op":"check"}'
         reply=subprocess.check_output([config['path'],config['allowed_origins'][0]],env=env,
              input=struct.pack('=I',len(msg))+msg,cwd='/')
-        assert json.loads(reply[4:])==dict(cx=True,agy=False)
+        status=json.loads(reply[4:])
+        assert status['cx'] and not status['agy'] and not status['deepseek']
     setup('uninstall')
     assert not any(c.exists() for c in configs)
     print('Clean user installation, host framing and removal OK')

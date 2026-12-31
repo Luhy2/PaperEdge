@@ -4,6 +4,8 @@ Run from the repository root. The commands below do not submit prompts to real m
 
 | Command | Coverage |
 | --- | --- |
+| `python3 tests/providers_test.py` | Mock API, error handling, images, isolated CLI arguments and cross-provider privacy |
+| `python3 tests/onboarding.py` | First install with each alternative provider alone in a clean temporary home |
 | `node tests/sites.mjs` | Project routes, rejection of unrelated sites and context menu delivery |
 | `node tests/history.mjs` | Retention, isolation by project, restoring history and stopping future saves |
 | `.venv/bin/python tests/project.py` | Multi-file TeX, ZIP exclusions, native PDF and DOCX, paired payloads and simulated Git snapshot changes |

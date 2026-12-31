@@ -31,7 +31,7 @@
 #journal .row:last-child{border-top:1px solid #e7eeea;padding-top:7px}
 #remember{color:#1b6052}
 #feed:empty::before{content:"润色段落 · 推敲论证 · 公式与插图排版";display:block;text-align:center;font-size:14px;color:#315f54;margin:clamp(25px,10vh,84px) 0 5px}
-#feed:empty::after{content:"勾一位单独问，勾两位先独立回答再互评";display:block;text-align:center;color:#63756f;font-size:12px}
+#feed:empty::after{content:"勾一位单独问，多选先独立回答再互评";display:block;text-align:center;color:#63756f;font-size:12px}
 
 .mathSrc{display:inline-block;max-width:100%;vertical-align:baseline}
 .snippet .mathSrc{display:inline;padding:0;font:inherit;background-color:transparent;color:inherit;text-decoration:underline dotted #72a99c;text-underline-offset:3px}
@@ -43,3 +43,23 @@
 .snippet .row{padding:3px 7px}
 .snippet pre,.snippet textarea{padding:7px 9px;line-height:1.5}
 .prose .break{display:block;height:6px}
+
+#moreAgents{color:#286454;font-size:12px;padding:0 4px;line-height:24px;border-radius:6px;flex:none}
+#peopleRow #people{display:contents}
+#bottom #peopleRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px;margin-bottom:8px}
+#people .primaryAgents,#people .otherAgents{display:flex;gap:6px;flex-wrap:wrap;grid-column:1;grid-row:1}
+#people .otherAgents{grid-column:1/-1;grid-row:2;max-height:146px;overflow:auto;overscroll-behavior:contain}
+#people .otherAgents:has(label:not([hidden])){padding-top:6px}
+#moreAgents{grid-column:2;grid-row:1}
+#moreAgents[aria-expanded=true]{background:#e5f3ec}
+#fullButton{grid-column:3;grid-row:1}
+#people label{white-space:nowrap}
+#extraSettings{margin:8px 0}
+#extraSettings summary{text-align:left;font-size:13px;font-weight:550;color:#19584b}
+#extraSettings .configRow{margin:10px 0}
+#extraSettings small{line-height:1.5;overflow-wrap:anywhere;user-select:text}
+#extraSettings input[type=text]{width:100%;height:31px;min-width:0;margin:2px 0 0;border:1px solid #d7e1dc;border-radius:7px;font-size:12px;padding:4px 6px;cursor:text;user-select:text}
+#extraSettings input:focus{outline:1px solid #407a66}
+.deepseek .badge,.dsh .badge{background:#e6effd;color:#225aa0}
+.wbcn .badge,.wbglobal .badge{background:#e6f5fa;color:#165877}
+.qodercn .badge{background:#fdf1df;color:#8f5a16}

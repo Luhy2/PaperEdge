@@ -209,7 +209,7 @@ img{max-width:100%;border-radius:6px;display:block}
 #journal .row:last-child{border-top:1px solid #e7eeea;padding-top:7px}
 #remember{color:#1b6052}
 #feed:empty::before{content:"润色段落 · 推敲论证 · 公式与插图排版";display:block;text-align:center;font-size:14px;color:#315f54;margin:clamp(25px,10vh,84px) 0 5px}
-#feed:empty::after{content:"勾一位单独问，勾两位先独立回答再互评";display:block;text-align:center;color:#63756f;font-size:12px}
+#feed:empty::after{content:"勾一位单独问，多选先独立回答再互评";display:block;text-align:center;color:#63756f;font-size:12px}
 
 .mathSrc{display:inline-block;max-width:100%;vertical-align:baseline}
 .snippet .mathSrc{display:inline;padding:0;font:inherit;background-color:transparent;color:inherit;text-decoration:underline dotted #72a99c;text-underline-offset:3px}
@@ -221,6 +221,26 @@ img{max-width:100%;border-radius:6px;display:block}
 .snippet .row{padding:3px 7px}
 .snippet pre,.snippet textarea{padding:7px 9px;line-height:1.5}
 .prose .break{display:block;height:6px}
+
+#moreAgents{color:#286454;font-size:12px;padding:0 4px;line-height:24px;border-radius:6px;flex:none}
+#peopleRow #people{display:contents}
+#bottom #peopleRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px;margin-bottom:8px}
+#people .primaryAgents,#people .otherAgents{display:flex;gap:6px;flex-wrap:wrap;grid-column:1;grid-row:1}
+#people .otherAgents{grid-column:1/-1;grid-row:2;max-height:146px;overflow:auto;overscroll-behavior:contain}
+#people .otherAgents:has(label:not([hidden])){padding-top:6px}
+#moreAgents{grid-column:2;grid-row:1}
+#moreAgents[aria-expanded=true]{background:#e5f3ec}
+#fullButton{grid-column:3;grid-row:1}
+#people label{white-space:nowrap}
+#extraSettings{margin:8px 0}
+#extraSettings summary{text-align:left;font-size:13px;font-weight:550;color:#19584b}
+#extraSettings .configRow{margin:10px 0}
+#extraSettings small{line-height:1.5;overflow-wrap:anywhere;user-select:text}
+#extraSettings input[type=text]{width:100%;height:31px;min-width:0;margin:2px 0 0;border:1px solid #d7e1dc;border-radius:7px;font-size:12px;padding:4px 6px;cursor:text;user-select:text}
+#extraSettings input:focus{outline:1px solid #407a66}
+.deepseek .badge,.dsh .badge{background:#e6effd;color:#225aa0}
+.wbcn .badge,.wbglobal .badge{background:#e6f5fa;color:#165877}
+.qodercn .badge{background:#fdf1df;color:#8f5a16}
 #peopleRow{display:flex;align-items:flex-start;gap:4px}
 #peopleRow #people{flex:1;min-width:0}
 #fullButton{font:500 12px/22px -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #cadfd6;color:#235948;border-radius:7px;padding:0 7px}
@@ -254,6 +274,8 @@ img{max-width:100%;border-radius:6px;display:block}
 <div class="row"><strong>模型与思考强度</strong><button id="refetch" type="button">刷新列表</button></div>
 <div class="configRow"><b>Codex</b><div><select id="cxModel" aria-label="Codex 模型"></select><select id="cxEffort" aria-label="Codex 思考强度"></select></div></div>
 <div class="configRow"><b>Antigravity</b><div><select id="agyModel" aria-label="Antigravity 模型"></select><select id="agyEffort" aria-label="Antigravity 思考强度"></select></div></div>
+<details id="extraSettings"><summary>更多 Agent · DeepSeek / WorkBuddy / Qoder</summary>
+<small>检测结果只表示找到配置或命令，登录、模型权限和额度由客户端决定。模型 ID 可留空。这里不填写密钥。DSH 和 DeepSeek API 的 Pro 仅支持文字。其他通道能否看图取决于所选模型。macOS 可双击 Connect.command 进行配置。</small></details>
 <small id="catalogNote" role="status"></small>
 <div class="pairs">
 <label>本地 TeX<select id="extent"><option value="expand">补齐选区或图源码</option><option value="exact">不自动补齐</option></select></label>
@@ -289,7 +311,7 @@ img{max-width:100%;border-radius:6px;display:block}
 </section>
 
 <div id="feed" role="log" aria-live="polite"></div>
-<div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，勾两位先独立回答再交叉讨论"></div><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
+<div id="bottom"><div id="peopleRow"><div id="people" role="group" aria-label="勾一位单独询问，多选先独立回答再交叉讨论"></div><button id="moreAgents" title="更多 Agent，接入方法见模型与设置" aria-controls="people" aria-expanded="false">更多</button><button id="fullButton" title="按图号查 PDF、管理附件或关联全文">材料</button></div><div id="chips"></div><div id="scope"></div>
 <div id="composer"><button id="attach" type="button" aria-label="添加本次附件" title="添加本次附件">＋</button><textarea id="q" rows="1" maxlength="8000" placeholder="问这一段，或粘贴内容…" aria-label="提问" spellcheck="false"></textarea><button id="send" disabled title="发送 · Enter" aria-label="发送"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16V4m-6 6 6-6 6 6"/></svg></button></div></div></div></section>`;
 document.documentElement.append(root);
 const $=id=>sh.getElementById(id),box=$('box'),feed=$('feed'),input=$('q');
@@ -302,12 +324,83 @@ const askHost=async msg=>{
  ensureProject();const res=await chrome.runtime.sendMessage({...msg,project});
  if(!res||res.error)throw Error(res?.error||'请重新加载网页后再试');return res
 };
+// Extra routes are explicitly selected and never substituted for one another.
+const extraAgents={
+ deepseek:{label:'DeepSeek API',badge:'D',models:[['deepseek-flash','DeepSeek Flash'],['deepseek-v4-pro','DeepSeek V4 Pro']],efforts:['none','low','high','max'],hint:'在项目目录运行 python3 providers.py key。仅 Flash 可读图。'},
+ dsh:{label:'DeepSeek DSH',badge:'D',models:[['','跟随 DSH'],['deepseek-flash','DeepSeek Flash'],['deepseek-v4-pro','DeepSeek V4 Pro']],efforts:[],hint:'使用 DeepSeek Harness 官方 headless 命令和 DSH 自己的登录配置。'},
+ wbcn:{label:'WorkBuddy 国内',badge:'W',hint:'登录中国站并确认，运行 python3 providers.py wbcn。'},
+ wbglobal:{label:'WorkBuddy 国际',badge:'W',hint:'登录 International Site 并确认，运行 python3 providers.py wbglobal。'},
+ qodercn:{label:'Qoder CN',badge:'Q',efforts:['low','medium','high'],hint:'使用官方 qodercn。需要登录时运行 python3 providers.py qodercn。'}
+};
+const extraIds=Object.keys(extraAgents);
+for(const id of extraIds)labels[id]=extraAgents[id].label;
+let showExtras=false;
+function updateAgents(){
+ $('moreAgents').hidden=demo;
+ $('moreAgents').disabled=busy;
+ $('moreAgents').textContent=showExtras?'收起':'更多';
+ $('moreAgents').setAttribute('aria-expanded',String(showExtras));
+ for(const c of $('people').querySelectorAll('input')){
+  c.parentElement.hidden=!!extraAgents[c.value]&&!showExtras&&!c.checked;
+  c.disabled=busy||!ready[c.value]
+ }
+}
+$('moreAgents').onclick=()=>{showExtras=!showExtras;updateAgents()};
+function extraControls(){
+ const list=$('extraSettings');
+ if(demo){list.hidden=true;return}
+ for(const id of extraIds){
+  const info=extraAgents[id],group=el(list,'div','configRow');
+  el(group,'b','',info.label);
+  const state=el(group,'small');state.id=id+'Status';
+  const row=el(group,'div');
+  const model=el(row,info.models?'select':'input');
+  model.id=id+'Model';model.setAttribute('aria-label',info.label+' 模型');
+  if(info.models){
+   for(const [value,name] of info.models)option(model,value,name)
+  }else{
+   model.type='text';model.placeholder='模型 ID（可留空）';model.autocomplete='off';
+   model.spellcheck=false;model.maxLength=100
+  }
+  const effort=el(row,'select');effort.id=id+'Effort';effort.setAttribute('aria-label',info.label+' 思考强度');
+  const choices=info.efforts||['minimal','low','medium','high','xhigh','max'];
+  option(effort,'',choices.length?'默认强度':'客户端控制');
+  for(const key of choices)option(effort,key,levels[key]+' · '+key);
+  effort.disabled=!choices.length;
+  el(group,'small','',info.hint)
+ }
+}
+function restoreExtra(id){
+ const info=extraAgents[id],p=prefs[id]||{};
+ $(id+'Model').value=p.model||info.models?.[0][0]||'';
+ $(id+'Effort').value=p.effort||'';
+ $(id+'Status').textContent=ready[id]?' · 已检测':' · 未配置'
+}
+function collectExtras(next){
+ if(demo)return true;
+ for(const id of extraIds){
+  const info=extraAgents[id],model=$(id+'Model').value.trim();
+  if(model&&(/^sk-/i.test(model)||!/^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,99}$/.test(model))){
+   $('extraSettings').open=true;$(id+'Model').focus();
+   $('catalogNote').textContent=info.label+' 模型 ID 格式无效。请勿在此填写密钥。';return false
+  }
+  const label=info.models?.find(([v])=>v===model);
+  next[id]={model,name:label?.[1]||model,effort:$(id+'Effort').value}
+ }
+ return true
+}
+function validateImageTeam(ids){
+ const blocked=ids.filter(id=>id==='dsh'||(id==='deepseek'&&prefs[id]?.model==='deepseek-v4-pro'));
+ if(blocked.length)throw Error(blocked.map(id=>labels[id]).join('、')+' 当前只接收文字。本轮尚未发送，请取消勾选或改用支持图片的模型。')
+}
+
 const defaults={cx:{model:'',effort:''},agy:{model:'',effort:''},length:'normal',lang:'zh',timeout:150,expand:true};
 const levels={none:'关闭',minimal:'极低',low:'低',medium:'中',high:'高',xhigh:'很高',max:'最大',ultra:'超高',persistent:'持续'};
 const examples={
  cx:[{name:'GPT-6.3-Astra',model:'gpt-6.3-astra',default:'medium',choices:Object.fromEntries(['low','medium','high','xhigh','max'].map(x=>[x,'gpt-6.3-astra']))}],
  agy:[{name:'Gemini Neon',model:'gemini-4-neon',default:'high',choices:Object.fromEntries(['low','medium','high','xhigh'].map(x=>[x,'gemini-4-neon-'+x]))}]
 };
+for(const id of extraIds)defaults[id]={model:id==='deepseek'?'deepseek-flash':'',name:id==='deepseek'?'DeepSeek Flash':'',effort:''};
 let prefs=structuredClone(defaults),catalog=demo?examples:{cx:[],agy:[]},fetching=false;
 const store=demo?null:globalThis.chrome?.storage?.local;
 const loaded=(async()=>{
@@ -320,6 +413,7 @@ const loaded=(async()=>{
 })();
 const config=$('settings');
 function option(list,key,label){list.add(new Option(label,key))}
+extraControls();
 function fillEfforts(id,desired){
  const model=$(id+'Model').value,select=$(id+'Effort');
  const entry=catalog[id].find(m=>m.model===model);
@@ -357,7 +451,7 @@ function settingFor(id){
  return {model:p.model?(p.slug||p.model):'',effort:p.effort,timeout:prefs.timeout,length:prefs.length,lang:prefs.lang}
 }
 function modelTitle(id){
- const p=prefs[id];return p.model?(p.name||p.model)+(p.effort?' · '+levels[p.effort]:''):'跟随客户端'
+ const p=prefs[id];return (p.model?(p.name||p.model):'跟随客户端')+(p.effort?' · '+levels[p.effort]:'')
 }
 function statusCatalog(){
  $('catalogNote').textContent=demo?'演示列表 · 不连接模型':Object.values(catalog.errors||{}).join(' ')||'模型与强度随本机客户端更新';
@@ -367,7 +461,7 @@ async function updateCatalog(){
  fetching=true;$('refetch').disabled=true;$('catalogNote').textContent='正在读取本机模型…';
  try{
   const next=await askHost({op:'models'});
-  for(const id of Object.keys(labels)){
+  for(const id of ['cx','agy']){
    if(!next[id]?.length)continue;
    const prev=pick(id);
    catalog[id]=next[id];fillModels(id,prev)
@@ -385,7 +479,8 @@ async function showSettings(show){
  $('gear').classList.toggle('active',show);
  feed.inert=show;$('bottom').inert=show;
  if(!show){if(!busy){input.focus({preventScroll:true});readScope()}return}
- for(const id of Object.keys(labels))fillModels(id,prefs[id]);
+ for(const id of ['cx','agy'])fillModels(id,prefs[id]);
+ if(!demo)for(const id of extraIds)restoreExtra(id);
  for(const key of ['lang','length','timeout'])$(key).value=prefs[key];
  $('extent').value=prefs.expand?'expand':'exact';
  $('refetch').hidden=demo;statusCatalog();
@@ -397,6 +492,7 @@ $('back').onclick=()=>showSettings(false);
 $('save').onclick=async()=>{
  const next={cx:pick('cx'),agy:pick('agy'),length:$('length').value,lang:$('lang').value,
              timeout:Number($('timeout').value),expand:$('extent').value==='expand'};
+ if(!collectExtras(next))return;
  try{if(store)await store.set({options:next})}catch{$('catalogNote').textContent='保存失败，请重新加载扩展。';return}
  prefs=next;preview=null;renderTeam();showSettings(false)
 };
@@ -1161,26 +1257,28 @@ if(!demo)chrome.runtime.onMessage.addListener(m=>{
    selected=m.selection; notice='';readScope();input.focus({preventScroll:true});
  }
 });
-const team=()=>[...sh.querySelectorAll('input:checked')].map(c=>c.value);
+const team=()=>[...$('people').querySelectorAll('input:checked')].map(c=>c.value);
 function refresh(){
  syncControls();
  $('pastBtn').disabled=busy;$('gear').disabled=busy;$('attach').disabled=busy; $('stop').hidden=true;
- const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉':n?'单独询问':'选择参与者';
- $('route').title=n>1?'两位分别回答，再互看首轮意见，各回应一次。完整讨论共 4 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
+ const n=team().length;$('route').textContent=busy?'正在准备…':n>1?'独立 → 交叉 · '+(2*n)+' 次':n?'单独询问':'选择参与者';
+ $('route').title=n>1?n+' 位分别回答，再互看所有首轮意见，各回应一次。完整讨论共 '+(2*n)+' 次调用。':n?'仅向勾选的 Agent 提问一次。':'';
  $('send').disabled=busy||!n||!input.value.trim();
  fitQuestion();
- for(const c of sh.querySelectorAll('input'))c.disabled=busy||!ready[c.value]
+ updateAgents()
 }
 function renderTeam(){
  const selected=team(),first=!$('people').children.length;$('people').replaceChildren();
+ const basic=el($('people'),'div','primaryAgents'),extra=el($('people'),'div','otherAgents');
  for(const id of Object.keys(labels)){
+  if(demo&&extraAgents[id])continue;
 
-  const l=el($('people'),'label'),c=el(l,'input');c.type='checkbox';c.value=id;
+  const l=el(extraAgents[id]?extra:basic,'label'),c=el(l,'input');c.type='checkbox';c.value=id;
   c.checked=!!ready[id]&&(first?id==='cx'||(demo&&id==='agy'):selected.includes(id));
-  if(!ready[id])l.title=id==='agy'?'需要官方 agy CLI':'本机尚未连接';
+  if(!ready[id])l.title=extraAgents[id]?.hint||(id==='agy'?'需要官方 agy CLI':'本机尚未连接');
   if(ready[id])l.title=modelTitle(id);l.append(labels[id]);c.onchange=refresh
  }
- if(!team().length){const c=[...sh.querySelectorAll('input')].find(c=>ready[c.value]);if(c)c.checked=true}
+ if(first&&!team().length){const c=[...$('people').querySelectorAll('input')].find(c=>ready[c.value]);if(c)c.checked=true}
  refresh()
 }
 async function connect(){
@@ -1266,7 +1364,7 @@ function locate(req){
 }
 function answer(id){
  const m=el(feed,'div','msg '+id),bar=el(m,'div','row');
- el(bar,'span','badge',id==='cx'?'C':'A');el(bar,'span','',labels[id]);
+ el(bar,'span','badge',extraAgents[id]?.badge||(id==='cx'?'C':'A'));el(bar,'span','',labels[id]);
  const badge=el(bar,'small','',modelTitle(id));
  return {row:el(m,'div','body','正在等待…'),badge}
 }
@@ -1357,6 +1455,7 @@ async function send(e){
   const title=img?(num?'Fig. '+num+' · '+source+(figureSource?' · 含插图源码':''):'粘贴图片'):(context?snap.kind+' · '+context.length+' 字符':'仅问题和对话');
   ensureProject();const pictures=extras.filter(f=>f.image).map(f=>f.image);
   if(pictures.length+(img?1:0)>4)throw Error('图片过多，一次最多 4 张（含截图）。');
+  if(img||pictures.length)validateImageTeam(ids);
   let photo=img?1:0;
   const attachments=extras.map(a=>({name:a.name,note:a.image?'图 '+(++photo):a.note,text:a.text||''}));
   const ctx={q,context,caption,image:img||'',selection,manuscript,attachments,pictures};
@@ -1367,6 +1466,7 @@ async function send(e){
     extras=[]
   }
   preview=null;
+  showExtras=false;
   el(feed,'div','user',q);if(context||caption||img||missing)details(feed,(missing?'未读到图片 · ':'')+title,
    [selection&&figureSource&&!figureSource.includes(selection)?selection:'',context,caption].filter(Boolean).join('\n'),img);
   selected='';changed='';pendingImage=null;figRequest=null;notice='';input.value='';scope();refresh();follow();

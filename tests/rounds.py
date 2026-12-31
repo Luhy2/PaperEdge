@@ -9,7 +9,7 @@ html="""<title>Pending</title><div>Simulated editor</div>
 <script>
 const requests=[];let fail=false,listener;
 const chrome={runtime:{id:'test',getManifest:()=>({content_scripts:[{matches:[location.origin+location.pathname+'*']}]}),onMessage:{addListener:f=>{listener=f}},sendMessage:async m=>{
- if(m.op==='check')return {cx:true,agy:true};
+ if(m.op==='check')return {cx:true,agy:true,deepseek:true,dsh:true,wbcn:true,wbglobal:true,qodercn:true};
  if(m.op==='paper'){
    const file=m.files[0];return {main:file.name,roots:[file.name],used:[file.name],text:file.text,length:file.text.length,warnings:[]}
  }
@@ -38,8 +38,8 @@ const pause=t=>new Promise(r=>setTimeout(r,t));
  verify($('scope').textContent.includes('Public sample'),'empty preview');
  verify($('route').textContent==='单独询问'&&sh.querySelectorAll('#people input:checked').length===1,'default single');
  verify($('fullButton').textContent==='材料'&&!$('chips').children.length,'optional sources');
- sh.querySelectorAll('input')[1].click();
- verify($('route').textContent==='独立 → 交叉'&&$('route').title.includes('4 次'),'paired discussion');
+ sh.querySelectorAll('#people input')[1].click();
+ verify($('route').textContent.startsWith('独立 → 交叉')&&$('route').title.includes('4 次'),'paired discussion');
  submit();await pause(40);
  verify(requests.length===2,'early cross');
  verify(requests.every(a=>!Object.keys(a.peers).length&&!a.own),'mixing');
@@ -50,7 +50,7 @@ const pause=t=>new Promise(r=>setTimeout(r,t));
  fail=true;submit();await pause(190);
  verify(requests.length===6&&$('feed').textContent.includes('跳过交叉'),'partial results');
  verify(requests[4].history[0].answer==='cx first'&&!JSON.stringify(requests[4].history).includes('agy'),'history leaked');
- fail=false;choose('edited');sh.querySelectorAll('input')[1].click();submit();await pause(20);
+ fail=false;choose('edited');sh.querySelectorAll('#people input')[1].click();submit();await pause(20);
  verify(requests.length===7&&requests[6].context==='edited','selection or single');
  $('gear').click();await pause(40);
  verify(!$('settings').hidden&&$('cxModel').options.length===2,'settings');
@@ -60,7 +60,7 @@ const pause=t=>new Promise(r=>setTimeout(r,t));
  }
  $('extent').value='exact';$('length').value='long';$('timeout').value='300';$('lang').value='en';$('save').click();await pause(20);
  verify(saved.options.timeout===300&&saved.options.lang==='en'&&saved.options.length==='long','storage');
- choose('edited');sh.querySelectorAll('input')[1].click();submit();await pause(240);
+ choose('edited');sh.querySelectorAll('#people input')[1].click();submit();await pause(240);
  verify(requests.length===11&&requests.slice(7).every(m=>m.options.effort==='high'&&m.options.model===(m.id==='cx'?'test-1':'test-2-high')&&m.context==='edited'),'options for both rounds');
  const before=requests.length;
  let localText='MANUSCRIPT-ONLY-001';
@@ -86,6 +86,37 @@ const pause=t=>new Promise(r=>setTimeout(r,t));
  verify(requests.length===before+8&&requests.slice(-4).every(m=>m.manuscript.text===localText&&m.attachments.length===0),'revision and one-time attachment');
  $('fullButton').click();$('assembly').querySelectorAll('button')[2].click();$('doneMat').click();await pause(30);
  verify(!$('fullButton').classList.contains('linked')&&$('fullButton').textContent==='材料','unlink');
+ const start=requests.length;
+ const agentBox=id=>sh.querySelector('#people input[value="'+id+'"]');
+ verify(agentBox('deepseek').parentElement.hidden,'compact extra agents');
+ $('moreAgents').click();
+ verify(!agentBox('deepseek').parentElement.hidden,'toggle agent list');
+ for(const id of ['deepseek','wbcn','wbglobal','qodercn','dsh'])agentBox(id).click();
+ $('gear').click();await pause(25);
+ $('extraSettings').open=true;
+ $('deepseekModel').value='deepseek-flash';$('deepseekEffort').value='high';
+ $('wbcnModel').value='cn-model';$('wbglobalModel').value='global-model';
+ $('qodercnModel').value='auto';$('qodercnEffort').value='low';
+ $('save').click();await pause(40);
+ verify(saved.options.wbcn.model==='cn-model'&&saved.options.wbglobal.model==='global-model','workbuddy account models');
+ verify($('route').title.includes('14 次'),'counts for seven');
+ submit();await pause(45);
+ verify(requests.length===start+7&&requests.slice(start).every(a=>!Object.keys(a.peers).length&&!a.own),'first seven separate');
+ await pause(240);
+ const all=requests.slice(start+7);
+ verify(all.length===7&&all.every(a=>Object.keys(a.peers).length===6&&!a.peers[a.id]&&a.own===a.id+' first'),'seven-way peer exchange');
+ verify(all.find(a=>a.id==='deepseek').options.effort==='high'&&all.find(a=>a.id==='qodercn').options.effort==='low','extra options');
+ $('moreAgents').click();
+ for(const id of ['cx','agy','deepseek','wbcn','wbglobal','dsh'])agentBox(id).click();
+ submit();await pause(70);
+ verify(requests.length===start+15&&requests.at(-1).id==='qodercn'&&requests.at(-1).options.model==='auto','single alternative');
+ $('moreAgents').click();
+ agentBox('dsh').click();
+ window.showOpenFilePicker=async()=>[new File(['abc'],'fixture.png',{type:'image/png'})];
+ $('attach').click();await pause(75);$('doneMat').click();await pause(30);
+ submit();await pause(100);
+ verify(requests.length===start+15&&$('scope').textContent.includes('本轮尚未发送'),'image preflight blocked before sending');
+ $('chips').querySelector('button').click();agentBox('dsh').click();
  chrome.runtime.connect=()=>{
    let recv;return {onMessage:{addListener:f=>recv=f},onDisconnect:{addListener:f=>{}},postMessage:()=>recv({delta:'streamOK'}),disconnect:()=>{}}
  };

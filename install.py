@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Register only the native host for this extension. Does not install a browser extension or sign in."""
 import argparse
+import providers
 import base64
 import hashlib
 import json
@@ -52,6 +53,8 @@ def main():
     parser.add_argument('command',choices=['install','uninstall','check'])
     parser.add_argument('--codex',metavar='PATH')
     parser.add_argument('--agy',metavar='PATH')
+    for cli in sorted(set(providers.COMMANDS.values())):
+        parser.add_argument('--'+cli,metavar='PATH')
     args=parser.parse_args()
     os.umask(0o077)
     paths=native_paths()
@@ -71,8 +74,13 @@ def main():
             print('Registered' if path.exists() else 'Not registered',path)
         return
     tools={name:find_tool(getattr(args,name),name) for name in ['codex','agy']}
-    if not any(tools.values()):
-        raise SystemExit('Install either Codex CLI or Antigravity CLI first, or specify --codex or --agy.')
+    for name in sorted(set(providers.COMMANDS.values())):
+        explicit=getattr(args,name)
+        tools[name]=providers.executable(name,explicit)
+        if explicit and not tools[name]:raise SystemExit('Not executable: '+explicit)
+    if not any(tools.values()) and not providers.key_available():
+        raise SystemExit('No client found. Run python3 providers.py to set up a provider, then rerun install.')
+    tools['node']=shutil.which('node') or ''
     LOCAL.mkdir(mode=0o700,exist_ok=True)
     (LOCAL/'tools.json').write_text(json.dumps(tools))
     # Use the exact interpreter used at install time, including a virtual environment.
@@ -86,7 +94,7 @@ def main():
             with path.open('x') as out:
                 json.dump(spec,out)
     print('Registered for Chrome and Edge. Expected extension ID:',extension_id())
-    print('Clients:',', '.join(name for name,path in tools.items() if path))
+    print('Clients:',', '.join([name for name,path in tools.items() if path and name!="node"]+(['DeepSeek API'] if providers.key_available() else [])))
 
 if __name__=='__main__':
     main()

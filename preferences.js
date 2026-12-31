@@ -4,6 +4,7 @@ const examples={
  cx:[{name:'GPT-6.3-Astra',model:'gpt-6.3-astra',default:'medium',choices:Object.fromEntries(['low','medium','high','xhigh','max'].map(x=>[x,'gpt-6.3-astra']))}],
  agy:[{name:'Gemini Neon',model:'gemini-4-neon',default:'high',choices:Object.fromEntries(['low','medium','high','xhigh'].map(x=>[x,'gemini-4-neon-'+x]))}]
 };
+for(const id of extraIds)defaults[id]={model:id==='deepseek'?'deepseek-flash':'',name:id==='deepseek'?'DeepSeek Flash':'',effort:''};
 let prefs=structuredClone(defaults),catalog=demo?examples:{cx:[],agy:[]},fetching=false;
 const store=demo?null:globalThis.chrome?.storage?.local;
 const loaded=(async()=>{
@@ -16,6 +17,7 @@ const loaded=(async()=>{
 })();
 const config=$('settings');
 function option(list,key,label){list.add(new Option(label,key))}
+extraControls();
 function fillEfforts(id,desired){
  const model=$(id+'Model').value,select=$(id+'Effort');
  const entry=catalog[id].find(m=>m.model===model);
@@ -53,7 +55,7 @@ function settingFor(id){
  return {model:p.model?(p.slug||p.model):'',effort:p.effort,timeout:prefs.timeout,length:prefs.length,lang:prefs.lang}
 }
 function modelTitle(id){
- const p=prefs[id];return p.model?(p.name||p.model)+(p.effort?' · '+levels[p.effort]:''):'跟随客户端'
+ const p=prefs[id];return (p.model?(p.name||p.model):'跟随客户端')+(p.effort?' · '+levels[p.effort]:'')
 }
 function statusCatalog(){
  $('catalogNote').textContent=demo?'演示列表 · 不连接模型':Object.values(catalog.errors||{}).join(' ')||'模型与强度随本机客户端更新';
@@ -63,7 +65,7 @@ async function updateCatalog(){
  fetching=true;$('refetch').disabled=true;$('catalogNote').textContent='正在读取本机模型…';
  try{
   const next=await askHost({op:'models'});
-  for(const id of Object.keys(labels)){
+  for(const id of ['cx','agy']){
    if(!next[id]?.length)continue;
    const prev=pick(id);
    catalog[id]=next[id];fillModels(id,prev)
@@ -81,7 +83,8 @@ async function showSettings(show){
  $('gear').classList.toggle('active',show);
  feed.inert=show;$('bottom').inert=show;
  if(!show){if(!busy){input.focus({preventScroll:true});readScope()}return}
- for(const id of Object.keys(labels))fillModels(id,prefs[id]);
+ for(const id of ['cx','agy'])fillModels(id,prefs[id]);
+ if(!demo)for(const id of extraIds)restoreExtra(id);
  for(const key of ['lang','length','timeout'])$(key).value=prefs[key];
  $('extent').value=prefs.expand?'expand':'exact';
  $('refetch').hidden=demo;statusCatalog();
@@ -93,6 +96,7 @@ $('back').onclick=()=>showSettings(false);
 $('save').onclick=async()=>{
  const next={cx:pick('cx'),agy:pick('agy'),length:$('length').value,lang:$('lang').value,
              timeout:Number($('timeout').value),expand:$('extent').value==='expand'};
+ if(!collectExtras(next))return;
  try{if(store)await store.set({options:next})}catch{$('catalogNote').textContent='保存失败，请重新加载扩展。';return}
  prefs=next;preview=null;renderTeam();showSettings(false)
 };

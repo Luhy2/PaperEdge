@@ -17,7 +17,7 @@ try{
  check(f('box').getBoundingClientRect().bottom<=innerHeight,'offscreen');
  const initial=all('details p')[0].textContent;
  document.getElementById('draft').textContent='Another paragraph';
- all('input')[1].click();
+ all('#people input')[1].click();
  put('再问一次');f('send').click();await wait(340);
  check(all('.msg').length===5,'one member');
  check(all('details p')[0].textContent===initial,'snapshot');

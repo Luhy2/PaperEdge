@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PaperEdge · 纸边",
-  "description": "Polish prose and typeset equations and figures in Overleaf. Ask one agent or let two review independently and compare notes.",
-  "version": "0.6.2",
+  "description": "Polish prose and typeset equations and figures in Overleaf. Ask one agent or invite several to review and compare notes.",
+  "version": "0.7.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw9qxqLh6F6XoGTiFCflIPFyHnur8/uM31IcpuInQpjF3rQDvM1sKSkjWwD1NSGgtUND6L3x61Kwqd07hoDLVSAKRa1s4FPllaeHCdvZqXKF3HpuONvk8DxO/oEEwYdXSU2jGIgwcJBONtg7/0uC4U9/AN8Fmydf9xUpvwSc6RUvhRQeKfxNBCVlRMqymM8ZCzppFRtzlo+D/KdBhfA/xWN1ZbYT1FfnfHxiJWcm8aY6ssTwYMkOb7kaYmsgzG9g32mK1V1y2sS9uWV04qkEkg5q6T3ppLkck2ONbPnTvi2YertNGhBpW6eN41PU3oYOiQ/pDr0YKnQkOXsPg1hDSHQIDAQAB",
   "permissions": [
     "nativeMessaging",
