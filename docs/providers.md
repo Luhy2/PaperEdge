@@ -3,7 +3,7 @@
 <details name="paperedge-providers" lang="zh-CN">
 <summary><strong>简体中文</strong></summary>
 
-[返回安装](../README.md#安装)
+[纸边首页](../README.md)
 
 **只要配好一条通道就能用。** macOS 双击项目里的 `Connect.command`，或在项目根目录运行 `python3 providers.py`。根据菜单选择一家。已有 Codex CLI 或 Antigravity CLI 的用户可直接按首页步骤安装。
 
@@ -19,7 +19,22 @@
 | WorkBuddy 国际 | `python3 providers.py wbglobal`，选择 **International Site** | 取决于模型 |
 | Qoder CN | `python3 providers.py qodercn`，在 [Qoder CN 官方 CLI](https://docs.qoder.cn/cli/authentication) 完成登录 | 取决于模型和附件支持 |
 
-**首次安装**　选好通道后，按[首页安装步骤](../README.md#安装)注册本机助手，加载 `extension` 文件夹。添加通道后重新打开浮窗。已安装的客户端如果换了路径，请重新执行安装命令。
+<details>
+<summary><strong>配好账号后，继续安装</strong>　登记本机助手、启用扩展并打开讨论</summary>
+
+[下载安装包](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-0.7.0.zip)并解压。找到 `install.py`，从这个目录运行以下命令。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python install.py install
+.venv/bin/python install.py check
+```
+
+在 `chrome://extensions` 或 `edge://extensions` 打开开发者模式，点击「加载未打包的扩展程序」，选择 `extension` 子目录。确认卡片开关已打开、ID 和终端一致。刷新 Overleaf 项目编辑页，点击右下角「讨论 → 更多」选择已配置的 Agent。
+
+</details>
+
+已安装纸边的用户添加通道后，重新打开浮窗即可。如果移动了客户端程序，请重新运行安装命令。
 
 **在哪里选**　点「讨论 → 更多」勾选。点滑杆 →「更多 Agent」设置模型和思考强度。模型 ID 可留空，手动填写时请使用账号实际支持的 ID。不要在模型 ID 栏、问题框或 GitHub Issue 中粘贴密钥。
 
@@ -69,9 +84,9 @@ python3 providers.py status
 <details name="paperedge-providers" lang="en" open>
 <summary><strong>English</strong></summary>
 
-[Back to installation](../README.md#install)
+[PaperEdge home](../README.md)
 
-**One configured route is enough.** From the project folder run `python3 providers.py` or double-click `Connect.command` on macOS. The direct commands below also work. If you already use Codex CLI or Antigravity CLI, you can go straight to the [installation instructions](../README.md#install).
+**One configured route is enough.** From the project folder run `python3 providers.py` or double-click `Connect.command` on macOS. The direct commands below also work. If you already use Codex CLI or Antigravity CLI, expand **Finish installation** below the table.
 
 | Panel label | Setup on your computer | Image input |
 | --- | --- | --- |
@@ -83,7 +98,22 @@ python3 providers.py status
 | WorkBuddy 国际 | `python3 providers.py wbglobal` and choose **International Site** | Model dependent |
 | Qoder CN | `python3 providers.py qodercn` for [Qoder CN CLI sign-in](https://docs.qoder.cn/cli/authentication) | Model and attachment support required |
 
-After first setup, register the local helper and load the `extension` folder using the instructions on the home page. Reopen the panel after adding providers. Rerun the installer after moving client binaries.
+<details>
+<summary><strong>Finish installation</strong> · Register the helper, enable the extension and start a discussion</summary>
+
+[Download the ZIP](https://github.com/Luhy2/PaperEdge/releases/download/v0.7.0/PaperEdge-0.7.0.zip) if needed. In the extracted directory containing `install.py`, run the following commands.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python install.py install
+.venv/bin/python install.py check
+```
+
+In `chrome://extensions` or `edge://extensions`, enable **Developer mode**, click **Load unpacked** and choose the `extension` subfolder. Check that the extension is on and its ID matches the terminal output. Refresh the Overleaf project editor and click **讨论 → 更多** at the bottom right to select your agent.
+
+</details>
+
+If PaperEdge is already installed, reopen the panel after adding providers. Rerun the installer after moving client binaries.
 
 Choose **讨论 → 更多** to select agents. Use the sliders and expand **更多 Agent** to set models and reasoning effort. A blank model ID follows the client. Use IDs and effort levels actually available to your account. Keep secrets out of model fields, prompts and issue reports.
 
