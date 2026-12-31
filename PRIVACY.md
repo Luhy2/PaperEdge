@@ -1,0 +1,24 @@
+# Where your text goes
+
+PaperEdge has no hosted backend, usage analytics or built-in account. The local helper runs once per request. The agent clients use their own online services and accounts.
+
+| Action | Data path |
+| --- | --- |
+| Open a project page | The browser inserts a collapsed panel into a matching top-level tab. The panel does not scrape the editor. |
+| Open the panel | The native helper checks whether configured client executables exist. |
+| Select the context menu | The browser supplies the selected text, up to 8,000 characters, to that tab. The question is not sent automatically. |
+| Choose TeX | The file is read in the tab. A unique selection can be expanded with local context. The settings panel can disable this. |
+| Type a figure number | A user-selected PDF goes to the local Python helper for cropping. The full PDF is not sent to the agent. The resulting preview may include adjacent text. |
+| Send | Each chosen CLI receives the question, applicable selection, excerpt, caption, image, and up to two recent questions with its own first-round answers. A matching figure environment may be included when enabled. The project URL is removed before native transport. |
+| Use two agents | Each receives its own first reply and the other agent's first reply during the exchange. Both providers may retain those inputs. |
+| Refresh models | Reads a local Codex model catalog and invokes the official Antigravity model list if configured. Client services may be contacted. |
+
+Selections, attachments and discussion history live in tab memory. Reloading clears panel state. The browser stores preferences, model catalog and panel position locally. Installation stores CLI paths in the private local configuration directory and registers an origin-restricted browser native host. A public extension key stabilizes the unpacked extension ID. It is not an account secret.
+
+Only click Send when you have permission to disclose the material. Review the visible preview. Treat AI suggestions as untrusted text and inspect LaTeX before compiling it. Do not post real project links, logs containing prompts, credentials or paper drafts in public issues.
+
+The helper passes review data through standard input and uses temporary working directories. It requests restricted CLI permissions. Model access, billing, telemetry and provider-side storage follow the selected client's settings and terms. Closing the panel does not erase provider or local CLI history.
+
+- [Overleaf terms](https://www.overleaf.com/legal)
+- [Codex and ChatGPT plans](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+- [Google Antigravity terms](https://antigravity.google/terms/)

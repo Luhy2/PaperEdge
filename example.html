@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>纸边 · 跟随论文的讨论浮窗</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edeFEB;color:#25312f;font:14px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+nav{min-height:54px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #d7e0db;padding:10px 24px}
+nav strong{font-size:18px;color:#195345;letter-spacing:2px}
+small{font-size:12px;color:#62726d}
+main{padding:26px 395px 30px 30px}
+article{background:white;box-shadow:0 1px 6px #25342512;border:1px solid #dfe6e1;padding:clamp(25px,4.3vw,66px) clamp(26px,5vw,86px);max-width:800px;margin:auto;min-height:calc(100vh - 120px);font:18px/1.6 Georgia,'Times New Roman',serif}
+article small{display:flex;justify-content:space-between;border-bottom:1px solid #cad5cc;padding-bottom:10px;letter-spacing:1px}
+h1{font-size:clamp(24px,2.6vw,36px);font-weight:500;letter-spacing:-.6px;line-height:1.2;margin:28px 0 18px}
+[contenteditable]{background:#edf6ee;border-radius:4px;padding:5px 8px;margin:0 -8px;outline-color:#a4c5b2}
+figure{margin:22px 0 0}
+img{width:min(96%,540px);display:block;margin:auto}
+figcaption{font-size:15px;line-height:1.45}
+@media(max-width:890px){main{padding:14px}article{padding-bottom:430px}}
+</style>
+<nav><strong>纸边</strong><small>离线交互示例　·　回答为预设内容，不连接模型或Overleaf</small><small style="margin-left:auto">试试改绿底段落，或问「Fig. 3 清楚吗？」</small></nav>
+<main><article>
+<small>Example manuscript <span>04</span></small>
+<h1>Accuracy of the reduced model</h1>
+<p>We compared the reduced model with a high-resolution reference at four axial stations. Independent measurements were available at the same locations.</p>
+<div id="draft" contenteditable="plaintext-only" spellcheck="false">The reduced model agrees closely with the reference model and therefore predicts the measured temperatures more accurately.</div>
+<figure><img id="chart" alt="示例图，无实测数据" src="data:image/svg+xml;base64,FIGURE_DATA">
+<figcaption><b>Fig. 3.</b> Normalized radial profiles of the reference and reduced models. Illustrative curves only.</figcaption></figure>
+</article></main>
+<script>
+let selected='';
+const draft=document.querySelector('#draft');
+document.onselectionchange=()=>{const s=getSelection();if(draft.contains(s.anchorNode))selected=s.toString()};
+draft.oninput=()=>selected='';
+window.readExample=()=>({text:selected||draft.innerText,kind:selected?'选区':'段落'});
+</script>
+<!--PANEL-->
+</html>

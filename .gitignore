@@ -1,0 +1,13 @@
+.venv/
+.local/
+.dev/
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.pdf
+*.tex
+.env*
+.DS_Store
+dist/
+node_modules/

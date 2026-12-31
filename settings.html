@@ -1,0 +1,13 @@
+<div id="settings" hidden>
+<div class="row"><strong>模型与思考强度</strong><button id="refetch" type="button">刷新列表</button></div>
+<div class="configRow"><b>Codex</b><div><select id="cxModel" aria-label="Codex 模型"></select><select id="cxEffort" aria-label="Codex 思考强度"></select></div></div>
+<div class="configRow"><b>Antigravity</b><div><select id="agyModel" aria-label="Antigravity 模型"></select><select id="agyEffort" aria-label="Antigravity 思考强度"></select></div></div>
+<small id="catalogNote" role="status"></small>
+<div class="pairs">
+<label>本地 TeX<select id="extent"><option value="expand">补齐选区或图源码</option><option value="exact">不自动补齐</option></select></label>
+<label>单次超时<select id="timeout"><option value="60">1 分钟</option><option value="150">2 分 30 秒</option><option value="300">5 分钟</option><option value="600">10 分钟</option></select></label>
+<label>回复语言<select id="lang"><option value="zh">中文</option><option value="en">英文</option><option value="auto">跟随问题</option></select></label>
+<label>回复长度<select id="length"><option value="short">简短</option><option value="normal">标准</option><option value="long">详细</option></select></label>
+</div>
+<div class="row" id="actions"><button id="back">取消</button><button id="save">保存设置</button></div>
+</div>

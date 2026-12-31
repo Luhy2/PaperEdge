@@ -1,0 +1,72 @@
+"""Exercise the installed-mode UI with synthetic editor and local, stubbed transports."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import subprocess,json
+base=Path(__file__).resolve().parents[1]/'extension'
+js=(base/'panel.js').read_text().replace("mode:demo?'open':'closed'","mode:'open'").replace("return demo||e.isTrusted","return true")
+js=js.replace('paperProject(location.href)',"'https://www.overleaf.com/project/123456789012345678901234'")
+html="""<title>Pending</title><div>Simulated editor</div>
+<script>
+const requests=[];let fail=false,listener;
+const chrome={runtime:{id:'test',getManifest:()=>({content_scripts:[{matches:[location.origin+location.pathname+'*']}]}),onMessage:{addListener:f=>{listener=f}},sendMessage:async m=>{
+ if(m.op==='check')return {cx:true,agy:true};
+
+ if(m.op==='models')return {cx:[{name:'Test 1',model:'test-1',default:'medium',choices:{medium:'test-1',high:'test-1'}}],
+ agy:[{name:'Test 2',model:'test-2',default:'low',choices:{high:'test-2-high',low:'test-2-low'}}]};
+ if(m.op==='review'){
+ requests.push(m);
+ if(fail&&m.id==='cx')return{error:'incomplete'};
+ if(m.id==='agy')await new Promise(r=>setTimeout(r,90));
+ return {text:m.id+(m.own?' reviewed':' first')}
+ }
+}}};
+Object.defineProperty(globalThis.chrome,"runtime",{value:chrome.runtime});
+const saved={};
+Object.defineProperty(globalThis.chrome,'storage',{value:{local:{get:async()=>saved,set:async v=>Object.assign(saved,v)}}});
+"""+js+"""
+const pause=t=>new Promise(r=>setTimeout(r,t));
+(async()=>{
+ try{
+ const verify=(v,why)=>{if(!v)throw Error(why)};
+ const sh=[...document.documentElement.children].find(e=>e.shadowRoot).shadowRoot;
+ const $=i=>sh.getElementById(i),submit=()=>{$('q').value='Test';$('q').dispatchEvent(new Event('input'));$('send').click()};
+ const choose=selection=>listener({selection,project:'https://www.overleaf.com/project/123456789012345678901234'});
+ choose('Public sample paragraph');await pause(30);
+ verify($('scope').textContent.includes('Public sample'),'empty preview');
+ sh.querySelectorAll('input')[1].click();submit();await pause(40);
+ verify(requests.length===2,'early cross');
+ verify(requests.every(a=>!Object.keys(a.peers).length&&!a.own),'mixing');
+ choose('edited while waiting');await pause(200);
+ verify(requests.length===4&&requests.every(a=>a.context==='Public sample paragraph'),'text changed');
+ const cross=requests.slice(2);
+ verify(cross[0].own==='cx first'&&cross[0].peers.agy==='agy first'&&cross[1].own==='agy first'&&cross[1].peers.cx==='cx first','peers');
+ fail=true;submit();await pause(190);
+ verify(requests.length===6&&$('feed').textContent.includes('跳过交叉'),'partial results');
+ verify(requests[4].history[0].answer==='cx first'&&!JSON.stringify(requests[4].history).includes('agy'),'history leaked');
+ fail=false;choose('edited');sh.querySelectorAll('input')[1].click();submit();await pause(20);
+ verify(requests.length===7&&requests[6].context==='edited','selection or single');
+ $('gear').click();await pause(40);
+ verify(!$('settings').hidden&&$('cxModel').options.length===2,'settings');
+ for (const [agent,name] of [['cx','test-1'],['agy','test-2']]){
+    const sel=$(agent+'Model');sel.value=name;sel.dispatchEvent(new Event('change'));
+    $(agent+'Effort').value='high';
+ }
+ $('extent').value='exact';$('length').value='long';$('timeout').value='300';$('lang').value='en';$('save').click();await pause(20);
+ verify(saved.options.timeout===300&&saved.options.lang==='en'&&saved.options.length==='long','storage');
+ choose('edited');sh.querySelectorAll('input')[1].click();submit();await pause(240);
+ verify(requests.length===11&&requests.slice(7).every(m=>m.options.effort==='high'&&m.options.model===(m.id==='cx'?'test-1':'test-2-high')&&m.context==='edited'),'options for both rounds');
+ chrome.runtime.connect=()=>{
+   let recv;return {onMessage:{addListener:f=>recv=f},onDisconnect:{addListener:f=>{}},postMessage:()=>recv({delta:'streamOK'}),disconnect:()=>{}}
+ };
+ submit();await pause(50);verify($('feed').textContent.includes('streamOK'),'delta');$('stop').click();await pause(50);
+ verify($('feed').textContent.includes('已停止')&&!$('q').readOnly,'stop');
+ document.title='PASS';
+ }catch(e){document.title='FAIL '+e.message}
+})();
+</script>"""
+with TemporaryDirectory() as td:
+ p=Path(td)/'check.html';p.write_text(html)
+ r=subprocess.run(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','--headless','--user-data-dir='+td+'/tmp','--disable-background-networking','--disable-sync','--no-first-run','--disable-extensions','--disable-gpu','--virtual-time-budget=1800','--dump-dom',p.as_uri()],capture_output=True,text=True,timeout=25)
+ title=r.stdout.split('<title>')[-1].split('</title>')[0]
+ print(title[:160])
+ assert title=='PASS'
